@@ -146,7 +146,7 @@ export default function LoginPage() {
         {!selectedStaff ? (
           <div className="flex flex-col items-center w-full max-w-6xl">
             <h2 className="text-3xl font-semibold text-[#1f1f1f] mb-2">Selecione seu Perfil</h2>
-            <p className="text-[#524435] mb-12">Clique no seu nome para iniciar o login</p><Link href="/admin/login" className="mb-6 underline text-sm">Entrar com e-mail e senha</Link>
+            <p className="text-[#524435] mb-12">Clique no seu nome para iniciar o login</p><Link href="/admin/login" className="mb-6 underline text-sm">Entrar com e-mail, Google ou criar conta</Link>
 
             <div className="flex flex-wrap justify-center gap-6">
               {staff.map((member) => (

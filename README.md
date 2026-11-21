@@ -10,7 +10,7 @@ Cardápio digital da Choperia 820, em Orlândia/SP, desenvolvido para a Prática
 
 | Cliente | Administração |
 | --- | --- |
-| Navega por categorias e busca produtos sem recarregar a página. | Entra com e-mail e senha do Firebase Auth; há também acesso legado por perfil/PIN. |
+| Navega por categorias e busca produtos sem recarregar a página. | Cria conta com e-mail e senha ou entra com Google; também há acesso por perfil/PIN. |
 | Abre os detalhes, escolhe porção, quantidade e observações. | Cadastra, edita e exclui itens e categorias. |
 | Mantém o carrinho no navegador e revisa preços e quantidades. | Recebe novos pedidos no painel em tempo real, com notificações. |
 | Informa nome, telefone, modalidade, endereço quando necessário e forma de pagamento. | Atualiza o status e consulta o histórico com data, hora e responsável. |
@@ -75,7 +75,7 @@ A versão compilada usa `.next-build` e atende em `127.0.0.1:3000`. Recompile ap
 | `FIREBASE_CLIENT_EMAIL` e `FIREBASE_PRIVATE_KEY` | Conta de serviço Firebase Admin SDK; manter somente no servidor |
 | `WHATSAPP_*` | Integração opcional de recuperação de cadastro; manter o token no servidor |
 
-Use o mesmo projeto Firebase no cliente e no servidor. Habilite e-mail/senha no Firebase Auth e configure a claim `admin: true` para as contas administrativas autorizadas. O catálogo utiliza as coleções `products` e `categories`; a disponibilidade e a taxa vêm de `store_settings/main`. O painel lê `orders` e, conforme o módulo, coleções como `staff` e `couriers`. A integração com o aplicativo legado depende de preservar os dados e as regras compatíveis. Não publique `.env.local`, chaves, PINs reais nem dados de clientes.
+Use o mesmo projeto Firebase no cliente e no servidor. Habilite e-mail/senha e Google no Firebase Auth e inclua o domínio publicado nos domínios autorizados. Por escolha do projeto acadêmico, qualquer conta autenticada por e-mail/senha ou Google pode obter acesso administrativo diretamente pela rota `POST /api/auth/register`, sem aprovação. Essa rota verifica o ID token e atribui a claim `admin: true`; a tela renova o token antes de abrir o painel. A recuperação de senha está disponível em `/admin/login`. O catálogo utiliza as coleções `products` e `categories`; a disponibilidade e a taxa vêm de `store_settings/main`. O painel lê `orders` e, conforme o módulo, coleções como `staff` e `couriers`. A integração com o aplicativo legado depende de preservar os dados e as regras compatíveis. Não publique `.env.local`, chaves, PINs reais nem dados de clientes.
 
 ## API REST
 
