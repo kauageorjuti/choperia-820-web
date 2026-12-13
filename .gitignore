@@ -49,3 +49,7 @@ next-env.d.ts
 /.tools/
 /docs/qa-pdf/
 /docs/qa-video/
+
+# Saídas de build e teste local
+/.next-*/
+test_firebase.mjs

@@ -341,14 +341,14 @@ export default function PedidosPage() {
   const readyOrders = filteredOrders.filter((o) => ["readyForPickup", "onTheWay", "pronto"].includes(o.status));
 
   const renderTime = (createdAt: any) => {
-    if (!createdAt) return <span className="text-[#1f1f1f] font-bold text-sm">0 min</span>;
+    if (!createdAt) return <span className="text-[#1c1410] font-bold text-sm">0 min</span>;
     let date: Date;
     if (createdAt.toDate) date = createdAt.toDate();
     else if (createdAt.seconds) date = new Date(createdAt.seconds * 1000);
     else date = new Date(createdAt);
     const diffMins = Math.floor((Date.now() - date.getTime()) / 60000);
     if (diffMins > 15) return <span className="text-[#ba1a1a] font-bold text-sm">Atrasado {diffMins}m</span>;
-    return <span className="text-[#1f1f1f] font-bold text-sm">{diffMins} min</span>;
+    return <span className="text-[#1c1410] font-bold text-sm">{diffMins} min</span>;
   };
 
   const sectorLabel = sectorFilter === "delivery" ? "Delivery" : sectorFilter === "balcao" ? "Balcão" : "Todos os Setores";
@@ -363,35 +363,35 @@ export default function PedidosPage() {
       <div 
         onClick={() => router.push(`/admin/dashboard/pedidos/${order.id}`)}
         className={`bg-white rounded-xl p-5 shadow-sm hover:shadow-md transition-shadow cursor-pointer ${
-        col === "received" ? "border border-[#e2e2e2]" :
-        col === "preparing" ? "border-l-4 border-l-[#d48806] border-y border-y-[#e2e2e2] border-r border-r-[#e2e2e2]" :
-        "border-l-4 border-l-[#266d00] border-y border-y-[#e2e2e2] border-r border-r-[#e2e2e2]"
+        col === "received" ? "border border-[#e6dccb]" :
+        col === "preparing" ? "border-l-4 border-l-[#b97a12] border-y border-y-[#e6dccb] border-r border-r-[#e6dccb]" :
+        "border-l-4 border-l-[#266d00] border-y border-y-[#e6dccb] border-r border-r-[#e6dccb]"
       }`}>
         <div className="flex justify-between items-start mb-3">
           <div>
-            <h3 className={`font-bold text-xl ${col === "received" ? "text-[#1f1f1f]" : col === "preparing" ? "text-[#855300]" : "text-[#266d00]"}`}>
+            <h3 className={`font-bold text-xl ${col === "received" ? "text-[#1c1410]" : col === "preparing" ? "text-[#855300]" : "text-[#266d00]"}`}>
               #{(order.orderNumber || order.id?.slice(-4).toUpperCase())}
             </h3>
             <p className="text-sm font-medium text-[#524435] mt-0.5">{order.userName || "Cliente"}</p>
           </div>
           <div className="flex items-center gap-2">
             {renderTime(order.createdAt)}
-            <button onClick={(e) => { e.stopPropagation(); setCancelModalOrder(order); }} className="text-[#a0a0a0] hover:text-[#e53935] transition-colors ml-1" title="Cancelar">
+            <button onClick={(e) => { e.stopPropagation(); setCancelModalOrder(order); }} className="text-[#8a7c70] hover:text-[#e53935] transition-colors ml-1" title="Cancelar">
               <MoreVertical size={18} />
             </button>
           </div>
         </div>
 
-        <p className="text-xs font-bold text-[#a0a0a0] mb-2 uppercase">{order.table ? `Mesa ${order.table}` : order.type === "delivery" ? "🛵 Delivery" : "🏠 Balcão / Retirada"} · {order.paymentMethod}</p>
+        <p className="text-xs font-bold text-[#8a7c70] mb-2 uppercase">{order.table ? `Mesa ${order.table}` : order.type === "delivery" ? "🛵 Delivery" : "🏠 Balcão / Retirada"} · {order.paymentMethod}</p>
 
         {col === "preparing" ? (
           <div className="flex flex-col gap-2 mb-4">
             {order.items?.map((i: any, idx: number) => (
               <div key={idx} onClick={(e) => { e.stopPropagation(); toggleItemCheck(order.id, order.items, idx); }} className="flex items-center gap-2 cursor-pointer group">
-                <div className={`w-4 h-4 rounded border flex items-center justify-center shrink-0 transition-colors ${i.checked ? "bg-[#d48806] border-[#d48806]" : "border-[#a0a0a0] group-hover:border-[#d48806]"}`}>
+                <div className={`w-4 h-4 rounded border flex items-center justify-center shrink-0 transition-colors ${i.checked ? "bg-[#b97a12] border-[#b97a12]" : "border-[#8a7c70] group-hover:border-[#b97a12]"}`}>
                   {i.checked && <CheckCircle2 size={11} className="text-white" />}
                 </div>
-                <span className={`text-sm font-medium ${i.checked ? "text-[#a0a0a0] line-through" : "text-[#1f1f1f]"}`}>{i.quantity}x {i.product?.name}</span>
+                <span className={`text-sm font-medium ${i.checked ? "text-[#8a7c70] line-through" : "text-[#1c1410]"}`}>{i.quantity}x {i.product?.name}</span>
               </div>
             ))}
           </div>
@@ -402,8 +402,8 @@ export default function PedidosPage() {
         )}
 
         {order.observation && (
-          <div className="flex gap-2 mb-3 text-[#524435] bg-[#f9f9f9] p-2 rounded-lg">
-            <MessageSquare size={14} className="text-[#a0a0a0] shrink-0 mt-0.5" />
+          <div className="flex gap-2 mb-3 text-[#524435] bg-[#fbf8f2] p-2 rounded-lg">
+            <MessageSquare size={14} className="text-[#8a7c70] shrink-0 mt-0.5" />
             <p className="text-xs italic">"{order.observation}"</p>
           </div>
         )}
@@ -413,7 +413,7 @@ export default function PedidosPage() {
             <p className="text-xs font-bold text-[#266d00] mb-1 flex items-center gap-1"><Bike size={13} /> Motoboy:</p>
             <select
               onClick={(e) => e.stopPropagation()}
-              className="w-full border border-[#e2e2e2] rounded-lg p-2 text-sm outline-none focus:border-[#266d00] bg-[#f9f9f9]"
+              className="w-full border border-[#e6dccb] rounded-lg p-2 text-sm outline-none focus:border-[#266d00] bg-[#fbf8f2]"
               value={order.courierId || ""}
               onChange={(e) => handleAssignCourier(order.id, e.target.value)}
             >
@@ -427,10 +427,10 @@ export default function PedidosPage() {
           {col !== "ready" ? (
             <>
               <button disabled={advancing.includes(order.id)} onClick={(e) => { e.stopPropagation(); handleAdvanceStatus(order.id, order.status, order.type); }}
-                className={`flex-1 text-white font-bold py-2.5 rounded-lg transition-colors text-sm ${col === "received" ? "bg-[#855300] hover:bg-[#6b4200]" : "bg-[#d48806] hover:bg-[#b47000]"}`}>
+                className={`flex-1 text-white font-bold py-2.5 rounded-lg transition-colors text-sm ${col === "received" ? "bg-[#855300] hover:bg-[#6b4200]" : "bg-[#b97a12] hover:bg-[#b47000]"}`}>
                 {advancing.includes(order.id) ? "ATUALIZANDO…" : col === "received" ? "PREPARAR" : "PRONTO"}
               </button>
-              <button onClick={(e) => { e.stopPropagation(); handlePrint(order); }} className="w-10 h-10 flex items-center justify-center border border-[#e2e2e2] rounded-lg hover:bg-[#f9f9f9] text-[#524435]">
+              <button onClick={(e) => { e.stopPropagation(); handlePrint(order); }} className="w-10 h-10 flex items-center justify-center border border-[#e6dccb] rounded-lg hover:bg-[#fbf8f2] text-[#524435]">
                 <Printer size={16} />
               </button>
             </>
@@ -465,21 +465,21 @@ export default function PedidosPage() {
       {cancelModalOrder && (
         <div className="fixed inset-0 bg-black/60 z-[100] flex items-center justify-center p-4 print:hidden">
           <div className="bg-white rounded-2xl w-[90%] sm:w-[450px] shadow-2xl overflow-hidden flex flex-col">
-            <div className="p-6 border-b border-[#e2e2e2]">
-              <h2 className="text-xl font-bold text-[#1f1f1f]">Cancelar Pedido</h2>
-              <p className="text-[#a0a0a0] text-sm mt-1">Pedido #{cancelModalOrder.id?.slice(-4).toUpperCase()}</p>
+            <div className="p-6 border-b border-[#e6dccb]">
+              <h2 className="text-xl font-bold text-[#1c1410]">Cancelar Pedido</h2>
+              <p className="text-[#8a7c70] text-sm mt-1">Pedido #{cancelModalOrder.id?.slice(-4).toUpperCase()}</p>
             </div>
             <div className="p-6">
-              <label className="block text-sm font-bold text-[#1f1f1f] mb-2">Motivo do cancelamento *</label>
+              <label className="block text-sm font-bold text-[#1c1410] mb-2">Motivo do cancelamento *</label>
               <textarea
                 value={cancelReason} onChange={(e) => setCancelReason(e.target.value)}
                 placeholder="Ex: Falta de estoque, Cliente desistiu..."
-                className="w-full border border-[#e2e2e2] rounded-lg p-3 text-sm min-h-[100px] outline-none focus:border-[#d48806]"
+                className="w-full border border-[#e6dccb] rounded-lg p-3 text-sm min-h-[100px] outline-none focus:border-[#b97a12]"
               />
             </div>
-            <div className="p-4 bg-[#f9f9f9] border-t border-[#e2e2e2] flex justify-end gap-3">
+            <div className="p-4 bg-[#fbf8f2] border-t border-[#e6dccb] flex justify-end gap-3">
               <button onClick={() => { setCancelModalOrder(null); setCancelReason(""); }}
-                className="px-5 py-2 text-[#524435] font-bold hover:bg-[#e2e2e2] rounded-lg">Voltar</button>
+                className="px-5 py-2 text-[#524435] font-bold hover:bg-[#e6dccb] rounded-lg">Voltar</button>
               <button onClick={handleCancelOrder} disabled={!cancelReason.trim() || isCancelling}
                 className="px-5 py-2 bg-[#e53935] text-white font-bold rounded-lg disabled:opacity-50">
                 {isCancelling ? "Cancelando..." : "Confirmar Cancelamento"}
@@ -493,36 +493,36 @@ export default function PedidosPage() {
       {isPDVOpen && (
         <div className="fixed inset-0 bg-black/60 z-[100] flex items-center justify-center p-4 print:hidden">
           <form onSubmit={handleSubmitPDV} className="bg-white rounded-2xl w-[95%] sm:w-[700px] max-h-[90vh] shadow-2xl flex flex-col overflow-hidden">
-            <div className="p-5 border-b border-[#e2e2e2] flex justify-between items-center">
-              <h2 className="text-xl font-bold text-[#1f1f1f]">Novo Pedido Manual (PDV)</h2>
-              <button type="button" onClick={() => setIsPDVOpen(false)} className="text-[#a0a0a0] hover:text-[#1f1f1f]"><X size={22} /></button>
+            <div className="p-5 border-b border-[#e6dccb] flex justify-between items-center">
+              <h2 className="text-xl font-bold text-[#1c1410]">Novo Pedido Manual (PDV)</h2>
+              <button type="button" onClick={() => setIsPDVOpen(false)} className="text-[#8a7c70] hover:text-[#1c1410]"><X size={22} /></button>
             </div>
 
             <div className="flex flex-1 overflow-hidden">
               {/* Left: product picker */}
-              <div className="w-1/2 border-r border-[#e2e2e2] flex flex-col">
-                <div className="p-3 border-b border-[#e2e2e2]">
+              <div className="w-1/2 border-r border-[#e6dccb] flex flex-col">
+                <div className="p-3 border-b border-[#e6dccb]">
                   <input
                     type="text" placeholder="Buscar produto..." value={pdvSearch}
                     onChange={(e) => setPdvSearch(e.target.value)}
-                    className="w-full border border-[#e2e2e2] rounded-lg px-3 py-2 text-sm outline-none focus:border-[#d48806]"
+                    className="w-full border border-[#e6dccb] rounded-lg px-3 py-2 text-sm outline-none focus:border-[#b97a12]"
                   />
                 </div>
                 <div className="overflow-y-auto flex-1">
                   {pdvFiltered.map((p) => (
                     <button key={p.id} type="button" onClick={() => addToPDV(p)}
-                      className="w-full flex items-center gap-3 px-4 py-3 hover:bg-[#f9f9f9] border-b border-[#f0f0f0] text-left transition-colors">
-                      <div className="relative w-10 h-10 bg-[#f9f9f9] rounded-lg overflow-hidden shrink-0 flex items-center justify-center">
-                        {p.image ? <Image src={p.image.startsWith('http') || p.image.startsWith('data:') ? p.image : '/' + p.image} alt={p.name} fill sizes="40px" className="object-cover" unoptimized={!p.image.startsWith('http')} /> : <ShoppingCart size={16} className="text-[#d1d1d1]" />}
+                      className="w-full flex items-center gap-3 px-4 py-3 hover:bg-[#fbf8f2] border-b border-[#f3ece0] text-left transition-colors">
+                      <div className="relative w-10 h-10 bg-[#fbf8f2] rounded-lg overflow-hidden shrink-0 flex items-center justify-center">
+                        {p.image ? <Image src={p.image.startsWith('http') || p.image.startsWith('data:') ? p.image : '/' + p.image} alt={p.name} fill sizes="40px" className="object-cover" unoptimized={!p.image.startsWith('http')} /> : <ShoppingCart size={16} className="text-[#d9ccb8]" />}
                       </div>
                       <div className="flex-1 min-w-0">
-                        <p className="text-sm font-bold text-[#1f1f1f] truncate">{p.name}</p>
-                        <p className="text-xs text-[#a0a0a0]">{p.category}</p>
+                        <p className="text-sm font-bold text-[#1c1410] truncate">{p.name}</p>
+                        <p className="text-xs text-[#8a7c70]">{p.category}</p>
                       </div>
-                      <span className="text-sm font-black text-[#d48806] shrink-0">R$ {Number(p.price).toFixed(2).replace('.', ',')}</span>
+                      <span className="text-sm font-black text-[#b97a12] shrink-0">R$ {Number(p.price).toFixed(2).replace('.', ',')}</span>
                     </button>
                   ))}
-                  {pdvFiltered.length === 0 && <p className="text-center text-[#a0a0a0] p-8 text-sm">Nenhum produto encontrado</p>}
+                  {pdvFiltered.length === 0 && <p className="text-center text-[#8a7c70] p-8 text-sm">Nenhum produto encontrado</p>}
                 </div>
               </div>
 
@@ -531,55 +531,55 @@ export default function PedidosPage() {
                 <div className="p-4 flex-1 overflow-y-auto">
                   <div className="flex gap-2 mb-4">
                     <button type="button" onClick={() => setPdvType("pickup")}
-                      className={`flex-1 py-2 rounded-lg text-sm font-bold transition-colors ${pdvType === "pickup" ? "bg-[#1f1f1f] text-white" : "bg-[#f0f0f0] text-[#a0a0a0]"}`}>
+                      className={`flex-1 py-2 rounded-lg text-sm font-bold transition-colors ${pdvType === "pickup" ? "bg-[#1c1410] text-white" : "bg-[#f3ece0] text-[#8a7c70]"}`}>
                       🏠 Balcão
                     </button>
                     <button type="button" onClick={() => setPdvType("delivery")}
-                      className={`flex-1 py-2 rounded-lg text-sm font-bold transition-colors ${pdvType === "delivery" ? "bg-[#1f1f1f] text-white" : "bg-[#f0f0f0] text-[#a0a0a0]"}`}>
+                      className={`flex-1 py-2 rounded-lg text-sm font-bold transition-colors ${pdvType === "delivery" ? "bg-[#1c1410] text-white" : "bg-[#f3ece0] text-[#8a7c70]"}`}>
                       🛵 Delivery
                     </button>
                   </div>
 
                   <input type="text" placeholder="Nome do cliente (opcional)" value={pdvClientName}
                     onChange={(e) => setPdvClientName(e.target.value)}
-                    className="w-full border border-[#e2e2e2] rounded-lg px-3 py-2 text-sm outline-none focus:border-[#d48806] mb-3"
+                    className="w-full border border-[#e6dccb] rounded-lg px-3 py-2 text-sm outline-none focus:border-[#b97a12] mb-3"
                   />
                   {pdvType === "delivery" && (
                     <input type="text" placeholder="Endereço de entrega *" value={pdvAddress}
                       onChange={(e) => setPdvAddress(e.target.value)} required
-                      className="w-full border border-[#e2e2e2] rounded-lg px-3 py-2 text-sm outline-none focus:border-[#d48806] mb-3"
+                      className="w-full border border-[#e6dccb] rounded-lg px-3 py-2 text-sm outline-none focus:border-[#b97a12] mb-3"
                     />
                   )}
                   <select value={pdvPayment} onChange={(e) => setPdvPayment(e.target.value)}
-                    className="w-full border border-[#e2e2e2] rounded-lg px-3 py-2 text-sm outline-none focus:border-[#d48806] mb-4">
+                    className="w-full border border-[#e6dccb] rounded-lg px-3 py-2 text-sm outline-none focus:border-[#b97a12] mb-4">
                     <option>Dinheiro</option>
                     <option>PIX</option>
                     <option>Cartão de Crédito</option>
                     <option>Cartão de Débito</option>
                   </select>
 
-                  <p className="text-xs font-bold text-[#a0a0a0] uppercase mb-2">Itens ({pdvItems.length})</p>
-                  {pdvItems.length === 0 && <p className="text-sm text-[#a0a0a0] text-center py-4">← Adicione produtos</p>}
+                  <p className="text-xs font-bold text-[#8a7c70] uppercase mb-2">Itens ({pdvItems.length})</p>
+                  {pdvItems.length === 0 && <p className="text-sm text-[#8a7c70] text-center py-4">← Adicione produtos</p>}
                   {pdvItems.map((item) => (
                     <div key={item.product.id} className="flex items-center gap-2 mb-2">
-                      <div className="flex items-center border border-[#e2e2e2] rounded-lg overflow-hidden">
+                      <div className="flex items-center border border-[#e6dccb] rounded-lg overflow-hidden">
                         <button type="button" onClick={() => setPdvItems(prev => prev.map(i => i.product.id === item.product.id ? { ...i, quantity: Math.max(1, i.quantity - 1) } : i))}
-                          className="px-2 py-1 text-[#a0a0a0] hover:bg-[#f0f0f0] font-bold text-lg">−</button>
+                          className="px-2 py-1 text-[#8a7c70] hover:bg-[#f3ece0] font-bold text-lg">−</button>
                         <span className="px-3 py-1 font-bold text-sm">{item.quantity}</span>
                         <button type="button" onClick={() => setPdvItems(prev => prev.map(i => i.product.id === item.product.id ? { ...i, quantity: i.quantity + 1 } : i))}
-                          className="px-2 py-1 text-[#a0a0a0] hover:bg-[#f0f0f0] font-bold text-lg">+</button>
+                          className="px-2 py-1 text-[#8a7c70] hover:bg-[#f3ece0] font-bold text-lg">+</button>
                       </div>
-                      <span className="flex-1 text-sm font-medium text-[#1f1f1f] truncate">{item.product.name}</span>
-                      <span className="text-sm font-bold text-[#d48806] shrink-0">R$ {(item.product.price * item.quantity).toFixed(2).replace('.', ',')}</span>
-                      <button type="button" onClick={() => removeFromPDV(item.product.id)} className="text-[#a0a0a0] hover:text-[#e53935]"><Trash2 size={14} /></button>
+                      <span className="flex-1 text-sm font-medium text-[#1c1410] truncate">{item.product.name}</span>
+                      <span className="text-sm font-bold text-[#b97a12] shrink-0">R$ {(item.product.price * item.quantity).toFixed(2).replace('.', ',')}</span>
+                      <button type="button" onClick={() => removeFromPDV(item.product.id)} className="text-[#8a7c70] hover:text-[#e53935]"><Trash2 size={14} /></button>
                     </div>
                   ))}
                 </div>
 
-                <div className="p-4 border-t border-[#e2e2e2]">
+                <div className="p-4 border-t border-[#e6dccb]">
                   <div className="flex justify-between mb-3">
-                    <span className="font-bold text-[#1f1f1f]">Total</span>
-                    <span className="font-black text-xl text-[#d48806]">R$ {pdvTotal.toFixed(2).replace('.', ',')}</span>
+                    <span className="font-bold text-[#1c1410]">Total</span>
+                    <span className="font-black text-xl text-[#b97a12]">R$ {pdvTotal.toFixed(2).replace('.', ',')}</span>
                   </div>
                   <button type="submit" disabled={isSubmittingPDV || pdvItems.length === 0}
                     className="w-full bg-[#855300] hover:bg-[#6b4200] text-white font-bold py-3 rounded-xl disabled:opacity-50 flex items-center justify-center gap-2">
@@ -602,15 +602,15 @@ export default function PedidosPage() {
             {/* Sector filter */}
             <div className="relative">
               <button onClick={() => setSectorMenuOpen((v) => !v)}
-                className="flex items-center justify-between min-w-[170px] bg-white border border-[#e2e2e2] px-4 py-2.5 rounded-lg shadow-sm hover:border-[#d48806] transition-colors">
-                <span className="font-semibold text-[#1f1f1f] text-sm">{sectorLabel}</span>
+                className="flex items-center justify-between min-w-[170px] bg-white border border-[#e6dccb] px-4 py-2.5 rounded-lg shadow-sm hover:border-[#b97a12] transition-colors">
+                <span className="font-semibold text-[#1c1410] text-sm">{sectorLabel}</span>
                 <ChevronDown size={16} className={`text-[#524435] transition-transform ${sectorMenuOpen ? "rotate-180" : ""}`} />
               </button>
               {sectorMenuOpen && (
-                <div className="absolute top-full mt-1 left-0 bg-white border border-[#e2e2e2] rounded-xl shadow-lg z-50 overflow-hidden w-[170px]">
+                <div className="absolute top-full mt-1 left-0 bg-white border border-[#e6dccb] rounded-xl shadow-lg z-50 overflow-hidden w-[170px]">
                   {(["todos", "delivery", "balcao"] as SectorFilter[]).map((s) => (
                     <button key={s} onClick={() => { setSectorFilter(s); setSectorMenuOpen(false); }}
-                      className={`w-full px-4 py-3 text-left text-sm font-semibold hover:bg-[#f9f9f9] transition-colors ${sectorFilter === s ? "text-[#d48806]" : "text-[#1f1f1f]"}`}>
+                      className={`w-full px-4 py-3 text-left text-sm font-semibold hover:bg-[#fbf8f2] transition-colors ${sectorFilter === s ? "text-[#b97a12]" : "text-[#1c1410]"}`}>
                       {s === "todos" ? "Todos os Setores" : s === "delivery" ? "🛵 Delivery" : "🏠 Balcão / Retirada"}
                     </button>
                   ))}
@@ -619,13 +619,13 @@ export default function PedidosPage() {
             </div>
 
             {/* View toggle */}
-            <div className="flex bg-[#e8e8e8] p-1 rounded-lg">
+            <div className="flex bg-[#efe6d6] p-1 rounded-lg">
               <button onClick={() => setViewMode("colunas")}
-                className={`px-4 py-1.5 rounded-md text-sm font-semibold flex items-center gap-1.5 transition-colors ${viewMode === "colunas" ? "bg-white text-[#1f1f1f] shadow-sm" : "text-[#524435] hover:text-[#1f1f1f]"}`}>
+                className={`px-4 py-1.5 rounded-md text-sm font-semibold flex items-center gap-1.5 transition-colors ${viewMode === "colunas" ? "bg-white text-[#1c1410] shadow-sm" : "text-[#524435] hover:text-[#1c1410]"}`}>
                 <LayoutGrid size={15} /> Colunas
               </button>
               <button onClick={() => setViewMode("lista")}
-                className={`px-4 py-1.5 rounded-md text-sm font-semibold flex items-center gap-1.5 transition-colors ${viewMode === "lista" ? "bg-white text-[#1f1f1f] shadow-sm" : "text-[#524435] hover:text-[#1f1f1f]"}`}>
+                className={`px-4 py-1.5 rounded-md text-sm font-semibold flex items-center gap-1.5 transition-colors ${viewMode === "lista" ? "bg-white text-[#1c1410] shadow-sm" : "text-[#524435] hover:text-[#1c1410]"}`}>
                 <List size={15} /> Lista
               </button>
             </div>
@@ -633,7 +633,7 @@ export default function PedidosPage() {
 
           <div className="flex items-center gap-3">
             <button onClick={handlePrintAll}
-              className="flex items-center gap-2 bg-white border border-[#e2e2e2] text-[#1f1f1f] font-semibold px-5 py-2.5 rounded-lg shadow-sm hover:bg-[#f9f9f9] transition-colors text-sm">
+              className="flex items-center gap-2 bg-white border border-[#e6dccb] text-[#1c1410] font-semibold px-5 py-2.5 rounded-lg shadow-sm hover:bg-[#fbf8f2] transition-colors text-sm">
               <Printer size={16} /> IMPRIMIR TUDO
             </button>
             <button onClick={() => setIsPDVOpen(true)}
@@ -645,7 +645,7 @@ export default function PedidosPage() {
 
         {loading ? (
           <div className="flex-1 flex items-center justify-center">
-            <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-[#d48806]" />
+            <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-[#b97a12]" />
           </div>
         ) : viewMode === "colunas" ? (
           /* ── KANBAN VIEW ────────────────────────────────────── */
@@ -654,15 +654,15 @@ export default function PedidosPage() {
             <div className="flex flex-col gap-4">
               <div className="flex items-center justify-between mb-1">
                 <div className="flex items-center gap-3">
-                  <h2 className="text-xl font-bold text-[#1f1f1f]">Recebidos</h2>
+                  <h2 className="text-xl font-bold text-[#1c1410]">Recebidos</h2>
                   <span className="bg-[#fef08a] text-[#854d0e] font-bold px-2 py-0.5 rounded-full text-sm">
                     {receivedOrders.length.toString().padStart(2, "0")}
                   </span>
                 </div>
-                <div className="w-8 h-1 bg-[#d48806] rounded-full" />
+                <div className="w-8 h-1 bg-[#b97a12] rounded-full" />
               </div>
               {receivedOrders.length === 0 && (
-                <div className="border-2 border-dashed border-[#e2e2e2] rounded-xl p-8 flex flex-col items-center justify-center text-[#a0a0a0]">
+                <div className="border-2 border-dashed border-[#e6dccb] rounded-xl p-8 flex flex-col items-center justify-center text-[#8a7c70]">
                   <Clock size={32} className="mb-2 opacity-50" />
                   <p className="font-medium text-center">Nenhum pedido novo</p>
                 </div>
@@ -674,7 +674,7 @@ export default function PedidosPage() {
             <div className="flex flex-col gap-4">
               <div className="flex items-center justify-between mb-1">
                 <div className="flex items-center gap-3">
-                  <h2 className="text-xl font-bold text-[#1f1f1f]">Em Preparo</h2>
+                  <h2 className="text-xl font-bold text-[#1c1410]">Em Preparo</h2>
                   <span className="bg-[#fed7aa] text-[#c2410c] font-bold px-2 py-0.5 rounded-full text-sm">
                     {preparingOrders.length.toString().padStart(2, "0")}
                   </span>
@@ -682,7 +682,7 @@ export default function PedidosPage() {
                 <div className="w-8 h-1 bg-[#ea580c] rounded-full" />
               </div>
               {preparingOrders.length === 0 && (
-                <div className="border-2 border-dashed border-[#e2e2e2] rounded-xl p-8 flex flex-col items-center justify-center text-[#a0a0a0]">
+                <div className="border-2 border-dashed border-[#e6dccb] rounded-xl p-8 flex flex-col items-center justify-center text-[#8a7c70]">
                   <Clock size={32} className="mb-2 opacity-50" />
                   <p className="font-medium text-center">Nenhum em preparo</p>
                 </div>
@@ -694,7 +694,7 @@ export default function PedidosPage() {
             <div className="flex flex-col gap-4">
               <div className="flex items-center justify-between mb-1">
                 <div className="flex items-center gap-3">
-                  <h2 className="text-xl font-bold text-[#1f1f1f]">Prontos</h2>
+                  <h2 className="text-xl font-bold text-[#1c1410]">Prontos</h2>
                   <span className="bg-[#dcfce7] text-[#166534] font-bold px-2 py-0.5 rounded-full text-sm">
                     {readyOrders.length.toString().padStart(2, "0")}
                   </span>
@@ -702,7 +702,7 @@ export default function PedidosPage() {
                 <div className="w-8 h-1 bg-[#266d00] rounded-full" />
               </div>
               {readyOrders.length === 0 && (
-                <div className="border-2 border-dashed border-[#e2e2e2] rounded-xl p-8 flex flex-col items-center justify-center text-[#a0a0a0]">
+                <div className="border-2 border-dashed border-[#e6dccb] rounded-xl p-8 flex flex-col items-center justify-center text-[#8a7c70]">
                   <CheckCircle2 size={32} className="mb-2 opacity-50" />
                   <p className="font-medium text-center">Nenhum pronto</p>
                 </div>
@@ -714,9 +714,9 @@ export default function PedidosPage() {
           /* ── LIST VIEW ──────────────────────────────────────── */
           <div className="flex flex-col gap-3 pb-10">
             {filteredOrders.length === 0 && (
-              <div className="border-2 border-dashed border-[#e2e2e2] rounded-xl p-16 flex flex-col items-center justify-center text-[#a0a0a0]">
+              <div className="border-2 border-dashed border-[#e6dccb] rounded-xl p-16 flex flex-col items-center justify-center text-[#8a7c70]">
                 <Clock size={40} className="mb-3 opacity-30" />
-                <p className="font-bold text-lg text-[#1f1f1f]">Nenhum pedido ativo</p>
+                <p className="font-bold text-lg text-[#1c1410]">Nenhum pedido ativo</p>
               </div>
             )}
             {filteredOrders.map((order) => {
@@ -725,31 +725,31 @@ export default function PedidosPage() {
                 ["preparing", "preparando"].includes(order.status) ? { label: "Em Preparo", color: "bg-[#fed7aa] text-[#c2410c]" } :
                 { label: "Pronto", color: "bg-[#dcfce7] text-[#166534]" };
               return (
-                <div key={order.id} className="bg-white rounded-xl border border-[#e2e2e2] p-4 shadow-sm flex items-center gap-4 hover:shadow-md transition-shadow">
+                <div key={order.id} className="bg-white rounded-xl border border-[#e6dccb] p-4 shadow-sm flex items-center gap-4 hover:shadow-md transition-shadow">
                   <div className="flex flex-col items-center justify-center w-14 shrink-0">
-                    <span className="font-black text-xl text-[#1f1f1f]">#{(order.orderNumber || order.id?.slice(-4).toUpperCase())}</span>
-                    <span className="text-xs text-[#a0a0a0]">{renderTime(order.createdAt)}</span>
+                    <span className="font-black text-xl text-[#1c1410]">#{(order.orderNumber || order.id?.slice(-4).toUpperCase())}</span>
+                    <span className="text-xs text-[#8a7c70]">{renderTime(order.createdAt)}</span>
                   </div>
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-2 mb-1">
                       <span className={`text-xs font-bold px-2 py-0.5 rounded-full ${statusLabel.color}`}>{statusLabel.label}</span>
-                      <span className="text-xs text-[#a0a0a0]">{order.type === "delivery" ? "🛵 Delivery" : "🏠 Balcão"}</span>
-                      <span className="text-xs text-[#a0a0a0]">· {order.paymentMethod}</span>
+                      <span className="text-xs text-[#8a7c70]">{order.type === "delivery" ? "🛵 Delivery" : "🏠 Balcão"}</span>
+                      <span className="text-xs text-[#8a7c70]">· {order.paymentMethod}</span>
                     </div>
-                    <p className="font-bold text-[#1f1f1f] truncate">{order.userName || "Cliente"}</p>
+                    <p className="font-bold text-[#1c1410] truncate">{order.userName || "Cliente"}</p>
                     <p className="text-sm text-[#524435] truncate">{order.items?.map((i: any) => `${i.quantity}x ${i.product?.name}`).join(", ")}</p>
                   </div>
                   <div className="shrink-0 text-right">
-                    <p className="font-black text-[#d48806]">R$ {Number(order.total || 0).toFixed(2).replace('.', ',')}</p>
+                    <p className="font-black text-[#b97a12]">R$ {Number(order.total || 0).toFixed(2).replace('.', ',')}</p>
                     <div className="flex gap-2 mt-2">
                       <button disabled={advancing.includes(order.id)} onClick={() => handleAdvanceStatus(order.id, order.status, order.type)}
                         className="px-3 py-1.5 bg-[#855300] text-white rounded-lg text-xs font-bold hover:bg-[#6b4200] transition-colors">
                         Avançar
                       </button>
-                      <button onClick={() => handlePrint(order)} className="p-1.5 border border-[#e2e2e2] rounded-lg hover:bg-[#f9f9f9] text-[#524435]">
+                      <button onClick={() => handlePrint(order)} className="p-1.5 border border-[#e6dccb] rounded-lg hover:bg-[#fbf8f2] text-[#524435]">
                         <Printer size={14} />
                       </button>
-                      <button onClick={() => setCancelModalOrder(order)} className="p-1.5 border border-[#e2e2e2] rounded-lg hover:bg-[#e53935]/10 text-[#a0a0a0] hover:text-[#e53935]">
+                      <button onClick={() => setCancelModalOrder(order)} className="p-1.5 border border-[#e6dccb] rounded-lg hover:bg-[#e53935]/10 text-[#8a7c70] hover:text-[#e53935]">
                         <X size={14} />
                       </button>
                     </div>

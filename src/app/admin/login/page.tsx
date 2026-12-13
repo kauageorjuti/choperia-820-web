@@ -97,28 +97,32 @@ export default function EmailLogin() {
     }
   }
 
-  const inputClass = 'block w-full border border-[#dce2d9] rounded-lg p-3 mt-2 focus:outline-none focus:ring-2 focus:ring-[#193e32]';
+  const inputClass = 'block w-full border border-[#e6dccb] bg-[#fbf8f2] rounded-xl px-4 py-3 mt-2 text-base transition focus:outline-none focus:border-[#e3a52b] focus:ring-4 focus:ring-[#e3a52b]/20';
   return (
-    <main className="min-h-screen flex items-center justify-center p-6 bg-[#f7f8f5]">
-      <form onSubmit={submit} className="w-full max-w-md rounded-2xl bg-white border border-[#dce2d9] p-8 flex flex-col gap-5 shadow-sm">
+    <main className="min-h-screen grid lg:grid-cols-2 bg-[#fbf8f2]">
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src="/assets/images/banner_food.jpg" alt="" className="hidden lg:block h-full w-full object-cover" />
+      <div className="flex items-center justify-center p-6">
+      <form onSubmit={submit} className="w-full max-w-md rounded-3xl bg-white border border-[#e6dccb] p-8 sm:p-10 flex flex-col gap-5 shadow-[0_20px_50px_rgba(28,20,16,0.08)]">
         <div>
-          <Link href="/" className="font-bold text-[#193e32]">Choperia 820</Link>
-          <h1 className="text-2xl font-bold text-[#193e32] mt-4">{mode === 'register' ? 'Crie sua conta' : mode === 'reset' ? 'Recupere sua senha' : 'Entre no painel'}</h1>
+          <Link href="/" className="text-sm font-semibold tracking-[0.14em] uppercase text-[#b97a12]">Choperia 820</Link>
+          <h1 className="text-4xl font-medium text-[#1c1410] mt-5 leading-tight">{mode === 'register' ? 'Crie sua conta' : mode === 'reset' ? 'Recupere sua senha' : 'Entre no painel'}</h1>
           <p className="text-sm text-gray-600 mt-2">{mode === 'register' ? 'Cadastre-se para acessar o painel administrativo.' : mode === 'reset' ? 'Informe o e-mail da sua conta.' : 'Use seu e-mail ou sua conta Google.'}</p>
         </div>
         {mode === 'register' && <label className="text-sm">Seu nome<input className={inputClass} name="name" autoComplete="name" maxLength={100} required disabled={loading} /></label>}
         <label className="text-sm">E-mail<input className={inputClass} name="email" type="email" autoComplete="username" required disabled={loading} /></label>
         {mode !== 'reset' && <label className="text-sm">Senha<input className={inputClass} name="password" type="password" minLength={6} autoComplete={mode === 'register' ? 'new-password' : 'current-password'} required disabled={loading} />{mode === 'register' && <span className="text-xs text-gray-500">Pelo menos 6 caracteres.</span>}</label>}
         {error && <p role="alert" className="text-red-700 text-sm">{error}</p>}
-        {message && <p role="status" className="text-[#193e32] text-sm">{message}</p>}
-        <button disabled={loading} className="bg-[#193e32] text-white p-3 rounded-lg font-bold disabled:opacity-60">{loading ? 'Aguarde…' : mode === 'register' ? 'Criar conta e entrar' : mode === 'reset' ? 'Enviar recuperação' : 'Entrar'}</button>
-        {mode !== 'reset' && <button type="button" onClick={googleLogin} disabled={loading} className="border border-[#dce2d9] p-3 rounded-lg font-semibold text-[#193e32] disabled:opacity-60">Continuar com Google</button>}
-        <div className="flex flex-col gap-3 text-sm text-[#193e32]">
+        {message && <p role="status" className="text-[#1c1410] text-sm">{message}</p>}
+        <button disabled={loading} className="bg-[#1c1410] text-[#f6f0e4] min-h-12 rounded-full font-semibold transition hover:bg-[#3a2b22] active:scale-[.99] disabled:opacity-60">{loading ? 'Aguarde…' : mode === 'register' ? 'Criar conta e entrar' : mode === 'reset' ? 'Enviar recuperação' : 'Entrar'}</button>
+        {mode !== 'reset' && <button type="button" onClick={googleLogin} disabled={loading} className="border border-[#e6dccb] min-h-12 rounded-full font-semibold text-[#1c1410] transition hover:border-[#1c1410] disabled:opacity-60">Continuar com Google</button>}
+        <div className="flex flex-col gap-3 text-sm text-[#1c1410]">
           <button type="button" disabled={loading} className="underline" onClick={() => changeMode(mode === 'login' ? 'register' : 'login')}>{mode === 'login' ? 'Ainda não tem conta? Cadastre-se' : 'Já tenho uma conta'}</button>
           {mode === 'login' && <button type="button" disabled={loading} className="underline" onClick={() => changeMode('reset')}>Esqueci minha senha</button>}
           <Link href="/admin" className="text-center underline">Usar perfil e PIN</Link>
         </div>
       </form>
+      </div>
     </main>
   );
 }

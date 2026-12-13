@@ -23,7 +23,7 @@ const STATUS_MAP: Record<string, { label: string; color: string }> = {
   readyForPickup: { label: "Pronto",     color: "bg-[#dcfce7] text-[#166534]" },
   onTheWay:       { label: "A Caminho",  color: "bg-[#dcfce7] text-[#166534]" },
   pronto:         { label: "Pronto",     color: "bg-[#dcfce7] text-[#166534]" },
-  delivered:      { label: "Entregue",   color: "bg-[#e2e2e2] text-[#524435]" },
+  delivered:      { label: "Entregue",   color: "bg-[#e6dccb] text-[#524435]" },
   cancelled:      { label: "Cancelado",  color: "bg-[#ffebee] text-[#c62828]" },
 };
 
@@ -149,11 +149,11 @@ export function Header() {
         <div className="fixed inset-0 z-40" onClick={() => { setNotifOpen(false); setHistoryOpen(false); }} />
       )}
 
-      <header className="h-16 sm:h-20 bg-white border-b border-[#e2e2e2] flex items-center justify-between px-4 sm:px-6 lg:px-8 shrink-0 shadow-sm z-50 print:hidden relative">
+      <header className="h-16 sm:h-20 bg-white border-b border-[#e6dccb] flex items-center justify-between px-4 sm:px-6 lg:px-8 shrink-0 shadow-sm z-50 print:hidden relative">
 
         {/* Left */}
         <div className="flex min-w-0 items-center gap-3 sm:gap-6">
-          <h1 className="truncate text-lg font-bold text-[#855300] sm:text-2xl">{pageTitle}</h1>
+          <h1 className="truncate text-xl font-semibold text-[#1c1410] sm:text-3xl">{pageTitle}</h1>
           {storeOpen !== null && (
             <div className={`hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-full text-sm font-semibold border transition-all ${
               isOpen ? "bg-[#dcfce7] text-[#166534] border-[#bbf7d0]" : "bg-[#ffebee] text-[#c62828] border-[#ffcdd2]"
@@ -173,7 +173,7 @@ export function Header() {
 
           {/* Bell: histórico de notificações */}
           <div className="relative">
-            <button onClick={handleOpenNotif} className={`relative hover:text-[#d48806] transition-colors ${notifOpen ? "text-[#d48806]" : ""}`}>
+            <button onClick={handleOpenNotif} className={`relative hover:text-[#b97a12] transition-colors ${notifOpen ? "text-[#b97a12]" : ""}`}>
               <Bell size={20} />
               {unreadCount > 0 && (
                 <span className="absolute -top-1 -right-1 w-4 h-4 bg-[#e53935] text-white text-[9px] font-black rounded-full flex items-center justify-center border border-white">
@@ -183,36 +183,36 @@ export function Header() {
             </button>
 
             {notifOpen && (
-              <div className="absolute right-0 top-12 w-80 bg-white rounded-2xl shadow-2xl border border-[#e2e2e2] z-50 overflow-hidden">
-                <div className="p-4 border-b border-[#f0f0f0] flex justify-between items-center">
+              <div className="absolute -right-12 sm:right-0 top-12 w-[min(20rem,calc(100vw-1.5rem))] bg-white rounded-2xl shadow-2xl border border-[#e6dccb] z-50 overflow-hidden">
+                <div className="p-4 border-b border-[#f3ece0] flex justify-between items-center">
                   <div>
-                    <h3 className="font-bold text-[#1f1f1f]">Novos Pedidos</h3>
-                    <p className="text-xs text-[#a0a0a0]">Últimos 30 pedidos recebidos</p>
+                    <h3 className="font-bold text-[#1c1410]">Novos Pedidos</h3>
+                    <p className="text-xs text-[#8a7c70]">Últimos 30 pedidos recebidos</p>
                   </div>
-                  <button onClick={() => setNotifOpen(false)} className="text-[#a0a0a0] hover:text-[#1f1f1f]"><X size={16} /></button>
+                  <button onClick={() => setNotifOpen(false)} className="text-[#8a7c70] hover:text-[#1c1410]"><X size={16} /></button>
                 </div>
                 <div className="max-h-96 overflow-y-auto">
                   {recentOrders.slice(0, 20).map((order) => {
                     const status = getOrderStatus(order);
-                    const st = STATUS_MAP[status] || { label: status, color: "bg-[#e2e2e2] text-[#524435]" };
+                    const st = STATUS_MAP[status] || { label: status, color: "bg-[#e6dccb] text-[#524435]" };
                     return (
-                      <div key={order.id} className="flex items-center gap-3 px-4 py-3 border-b border-[#f9f9f9] hover:bg-[#f9f9f9] transition-colors">
-                        <div className="w-9 h-9 rounded-full bg-[#f0f0f0] flex items-center justify-center text-xs font-black text-[#1f1f1f] shrink-0">
+                      <div key={order.id} className="flex items-center gap-3 px-4 py-3 border-b border-[#fbf8f2] hover:bg-[#fbf8f2] transition-colors">
+                        <div className="w-9 h-9 rounded-full bg-[#f3ece0] flex items-center justify-center text-xs font-black text-[#1c1410] shrink-0">
                           #{order.id?.slice(-3).toUpperCase()}
                         </div>
                         <div className="flex-1 min-w-0">
-                          <p className="font-bold text-sm text-[#1f1f1f] truncate">{order.userName || "Cliente"}</p>
-                          <p className="text-xs text-[#a0a0a0] truncate">{order.items?.map((i: any) => `${i.quantity}x ${i.product?.name}`).join(", ")}</p>
+                          <p className="font-bold text-sm text-[#1c1410] truncate">{order.userName || "Cliente"}</p>
+                          <p className="text-xs text-[#8a7c70] truncate">{order.items?.map((i: any) => `${i.quantity}x ${i.product?.name}`).join(", ")}</p>
                         </div>
                         <div className="flex flex-col items-end gap-1 shrink-0">
                           <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${st.color}`}>{st.label}</span>
-                          <span className="text-[10px] text-[#a0a0a0]">{formatTime(order.createdAt)}</span>
+                          <span className="text-[10px] text-[#8a7c70]">{formatTime(order.createdAt)}</span>
                         </div>
                       </div>
                     );
                   })}
                   {recentOrders.length === 0 && (
-                    <p className="text-center text-[#a0a0a0] p-8 text-sm">Nenhum pedido ainda</p>
+                    <p className="text-center text-[#8a7c70] p-8 text-sm">Nenhum pedido ainda</p>
                   )}
                 </div>
               </div>
@@ -221,25 +221,25 @@ export function Header() {
 
           {/* Printer: histórico completo */}
           <div className="relative hidden sm:block">
-            <button onClick={handleOpenHistory} className={`hover:text-[#d48806] transition-colors ${historyOpen ? "text-[#d48806]" : ""}`}>
+            <button onClick={handleOpenHistory} className={`hover:text-[#b97a12] transition-colors ${historyOpen ? "text-[#b97a12]" : ""}`}>
               <Printer size={20} />
             </button>
 
             {historyOpen && (
-              <div className="absolute right-0 top-12 w-96 bg-white rounded-2xl shadow-2xl border border-[#e2e2e2] z-50 overflow-hidden">
-                <div className="p-4 border-b border-[#f0f0f0]">
+              <div className="absolute -right-2 sm:right-0 top-12 w-[min(24rem,calc(100vw-1.5rem))] bg-white rounded-2xl shadow-2xl border border-[#e6dccb] z-50 overflow-hidden">
+                <div className="p-4 border-b border-[#f3ece0]">
                   <div className="flex justify-between items-center mb-3">
                     <div>
-                      <h3 className="font-bold text-[#1f1f1f]">Histórico de Pedidos</h3>
-                      <p className="text-xs text-[#a0a0a0]">Clique na impressora para reimprimir</p>
+                      <h3 className="font-bold text-[#1c1410]">Histórico de Pedidos</h3>
+                      <p className="text-xs text-[#8a7c70]">Clique na impressora para reimprimir</p>
                     </div>
-                    <button onClick={() => setHistoryOpen(false)} className="text-[#a0a0a0] hover:text-[#1f1f1f]"><X size={16} /></button>
+                    <button onClick={() => setHistoryOpen(false)} className="text-[#8a7c70] hover:text-[#1c1410]"><X size={16} /></button>
                   </div>
                   {/* Filter tabs */}
-                  <div className="flex gap-1 bg-[#f0f0f0] p-1 rounded-lg">
+                  <div className="flex gap-1 bg-[#f3ece0] p-1 rounded-lg">
                     {(["todos", "entregue", "cancelado"] as const).map((f) => (
                       <button key={f} onClick={() => setHistoryFilter(f)}
-                        className={`flex-1 py-1 rounded-md text-xs font-bold transition-colors capitalize ${historyFilter === f ? "bg-white text-[#1f1f1f] shadow-sm" : "text-[#a0a0a0] hover:text-[#1f1f1f]"}`}>
+                        className={`flex-1 py-1 rounded-md text-xs font-bold transition-colors capitalize ${historyFilter === f ? "bg-white text-[#1c1410] shadow-sm" : "text-[#8a7c70] hover:text-[#1c1410]"}`}>
                         {f === "todos" ? "Todos" : f === "entregue" ? "✅ Entregues" : "❌ Cancelados"}
                       </button>
                     ))}
@@ -249,23 +249,23 @@ export function Header() {
                 <div className="max-h-[450px] overflow-y-auto">
                   {filteredHistory.map((order) => {
                     const status = getOrderStatus(order);
-                    const st = STATUS_MAP[status] || { label: status, color: "bg-[#e2e2e2] text-[#524435]" };
+                    const st = STATUS_MAP[status] || { label: status, color: "bg-[#e6dccb] text-[#524435]" };
                     return (
-                      <div key={order.id} className="flex items-center gap-3 px-4 py-3 border-b border-[#f9f9f9] hover:bg-[#f9f9f9] transition-colors group">
-                        <div className="w-9 h-9 rounded-full bg-[#f0f0f0] flex items-center justify-center text-xs font-black text-[#1f1f1f] shrink-0">
+                      <div key={order.id} className="flex items-center gap-3 px-4 py-3 border-b border-[#fbf8f2] hover:bg-[#fbf8f2] transition-colors group">
+                        <div className="w-9 h-9 rounded-full bg-[#f3ece0] flex items-center justify-center text-xs font-black text-[#1c1410] shrink-0">
                           #{order.id?.slice(-3).toUpperCase()}
                         </div>
                         <div className="flex-1 min-w-0">
                           <div className="flex items-center gap-2 mb-0.5">
-                            <p className="font-bold text-sm text-[#1f1f1f] truncate">{order.userName || "Cliente"}</p>
+                            <p className="font-bold text-sm text-[#1c1410] truncate">{order.userName || "Cliente"}</p>
                             <span className={`text-[10px] font-bold px-1.5 py-0.5 rounded-full shrink-0 ${st.color}`}>{st.label}</span>
                           </div>
-                          <p className="text-xs text-[#a0a0a0] truncate">{order.items?.map((i: any) => `${i.quantity}x ${i.product?.name}`).join(", ")}</p>
-                          <p className="text-[10px] text-[#a0a0a0] mt-0.5">{formatTime(order.createdAt)} · R$ {Number(order.total || 0).toFixed(2).replace(".", ",")}</p>
+                          <p className="text-xs text-[#8a7c70] truncate">{order.items?.map((i: any) => `${i.quantity}x ${i.product?.name}`).join(", ")}</p>
+                          <p className="text-[10px] text-[#8a7c70] mt-0.5">{formatTime(order.createdAt)} · R$ {Number(order.total || 0).toFixed(2).replace(".", ",")}</p>
                         </div>
                         <button
                           onClick={() => handlePrint(order)}
-                          className="p-2 text-[#a0a0a0] hover:text-[#d48806] hover:bg-[#d48806]/10 rounded-lg opacity-0 group-hover:opacity-100 transition-all shrink-0"
+                          className="p-2 text-[#8a7c70] hover:text-[#b97a12] hover:bg-[#b97a12]/10 rounded-lg opacity-0 group-hover:opacity-100 transition-all shrink-0"
                           title="Reimprimir comanda"
                         >
                           <RotateCcw size={16} />
@@ -274,19 +274,19 @@ export function Header() {
                     );
                   })}
                   {filteredHistory.length === 0 && (
-                    <p className="text-center text-[#a0a0a0] p-8 text-sm">Nenhum pedido encontrado</p>
+                    <p className="text-center text-[#8a7c70] p-8 text-sm">Nenhum pedido encontrado</p>
                   )}
                 </div>
               </div>
             )}
           </div>
 
-          <div className="flex items-center gap-2 sm:gap-3 sm:pl-5 sm:border-l sm:border-[#e2e2e2]">
+          <div className="flex items-center gap-2 sm:gap-3 sm:pl-5 sm:border-l sm:border-[#e6dccb]">
             <div className="text-right hidden sm:block">
-              <p className="font-bold text-[#1f1f1f] leading-tight">{session?.name || "Usuário"}</p>
-              <p className="text-[10px] font-bold text-[#d48806] uppercase tracking-wider">{session?.role || "CARREGANDO"}</p>
+              <p className="font-bold text-[#1c1410] leading-tight">{session?.name || "Usuário"}</p>
+              <p className="text-[10px] font-bold text-[#b97a12] uppercase tracking-wider">{session?.role || "CARREGANDO"}</p>
             </div>
-            <div className="w-10 h-10 rounded-full bg-[#e8e8e8] flex items-center justify-center text-[#524435] border border-[#d8c3ae]">
+            <div className="w-10 h-10 rounded-full bg-[#efe6d6] flex items-center justify-center text-[#524435] border border-[#d8c3ae]">
               <User size={20} />
             </div>
           </div>

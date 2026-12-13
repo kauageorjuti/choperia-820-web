@@ -26,8 +26,8 @@ export function DashboardAuthGuard({ children }: { children: React.ReactNode }) 
 
   if (checking || !user) {
     return (
-      <div className="flex h-screen w-full items-center justify-center bg-[#f9f9f9]">
-        <div className="h-8 w-8 animate-spin rounded-full border-4 border-[#e2e2e2] border-t-[#d48806]" />
+      <div className="flex h-screen w-full items-center justify-center bg-[#fbf8f2]">
+        <div className="h-8 w-8 animate-spin rounded-full border-4 border-[#e6dccb] border-t-[#b97a12]" />
       </div>
     );
   }

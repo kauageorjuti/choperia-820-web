@@ -171,7 +171,7 @@ export default function EntregadoresPage() {
 
   if (loading) return (
     <div className="flex items-center justify-center h-full">
-      <div className="w-8 h-8 border-4 border-[#d48806] border-t-transparent rounded-full animate-spin" />
+      <div className="w-8 h-8 border-4 border-[#b97a12] border-t-transparent rounded-full animate-spin" />
     </div>
   );
 
@@ -179,37 +179,37 @@ export default function EntregadoresPage() {
     <div className="flex flex-col gap-6 font-sans pb-8">
       {/* Header */}
       <div className="flex justify-between items-center bg-transparent relative z-10">
-        <h1 className="text-3xl font-bold text-[#1f1f1f]">Gestão de Entregadores</h1>
+        <h1 className="text-3xl font-bold text-[#1c1410]">Gestão de Entregadores</h1>
       </div>
 
       {/* Top Metrics Cards */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <div className="bg-white p-6 rounded-2xl border border-[#e2e2e2] shadow-[0_2px_10px_rgba(0,0,0,0.02)] flex flex-col justify-between">
-          <div className="w-12 h-12 rounded-xl bg-[#fff8e1] text-[#d48806] flex items-center justify-center mb-6">
+        <div className="bg-white p-6 rounded-2xl border border-[#e6dccb] shadow-[0_2px_10px_rgba(0,0,0,0.02)] flex flex-col justify-between">
+          <div className="w-12 h-12 rounded-xl bg-[#fff8e1] text-[#b97a12] flex items-center justify-center mb-6">
             <Bike size={24} />
           </div>
           <div>
-            <p className="text-xs font-bold text-[#a0a0a0] uppercase tracking-wider mb-1">Entregadores Ativos</p>
-            <p className="text-3xl font-bold text-[#1f1f1f]">{activeCouriersCount.toString().padStart(2, '0')}</p>
+            <p className="text-xs font-bold text-[#8a7c70] uppercase tracking-wider mb-1">Entregadores Ativos</p>
+            <p className="text-3xl font-bold text-[#1c1410]">{activeCouriersCount.toString().padStart(2, '0')}</p>
           </div>
         </div>
 
-        <div className="bg-white p-6 rounded-2xl border border-[#e2e2e2] shadow-[0_2px_10px_rgba(0,0,0,0.02)] flex flex-col justify-between">
+        <div className="bg-white p-6 rounded-2xl border border-[#e6dccb] shadow-[0_2px_10px_rgba(0,0,0,0.02)] flex flex-col justify-between">
           <div className="w-12 h-12 rounded-xl bg-[#ffebee] text-[#c62828] flex items-center justify-center mb-6">
             <ClipboardList size={24} />
           </div>
           <div>
-            <p className="text-xs font-bold text-[#a0a0a0] uppercase tracking-wider mb-1">Aguardando Coleta</p>
+            <p className="text-xs font-bold text-[#8a7c70] uppercase tracking-wider mb-1">Aguardando Coleta</p>
             <p className="text-3xl font-bold text-[#c62828]">{waitingPickup.toString().padStart(2, '0')}</p>
           </div>
         </div>
 
-        <div className="bg-white p-6 rounded-2xl border border-[#e2e2e2] shadow-[0_2px_10px_rgba(0,0,0,0.02)] flex flex-col justify-between">
+        <div className="bg-white p-6 rounded-2xl border border-[#e6dccb] shadow-[0_2px_10px_rgba(0,0,0,0.02)] flex flex-col justify-between">
           <div className="w-12 h-12 rounded-xl bg-[#dcfce7] text-[#166534] flex items-center justify-center mb-6">
             <Clock size={24} />
           </div>
           <div>
-            <p className="text-xs font-bold text-[#a0a0a0] uppercase tracking-wider mb-1">Tempo Médio</p>
+            <p className="text-xs font-bold text-[#8a7c70] uppercase tracking-wider mb-1">Tempo Médio</p>
             <p className="text-3xl font-bold text-[#166534]">
               24<span className="text-lg font-semibold ml-1">min</span>
             </p>
@@ -219,11 +219,11 @@ export default function EntregadoresPage() {
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
         {/* LEFT COLUMN: Equipe Table */}
-        <div className="lg:col-span-2 bg-white rounded-2xl border border-[#e2e2e2] shadow-[0_2px_10px_rgba(0,0,0,0.02)] overflow-hidden flex flex-col">
-          <div className="p-6 border-b border-[#e2e2e2] flex justify-between items-center bg-white">
+        <div className="lg:col-span-2 bg-white rounded-2xl border border-[#e6dccb] shadow-[0_2px_10px_rgba(0,0,0,0.02)] overflow-hidden flex flex-col">
+          <div className="p-6 border-b border-[#e6dccb] flex justify-between items-center bg-white">
             <div>
-              <h2 className="text-2xl font-bold text-[#1f1f1f]">Equipe de Entrega</h2>
-              <p className="text-[#a0a0a0] text-sm mt-1">Gestão de disponibilidade e rotas</p>
+              <h2 className="text-2xl font-bold text-[#1c1410]">Equipe de Entrega</h2>
+              <p className="text-[#8a7c70] text-sm mt-1">Gestão de disponibilidade e rotas</p>
             </div>
             <button 
               onClick={() => setIsModalOpen(true)}
@@ -233,7 +233,7 @@ export default function EntregadoresPage() {
             </button>
           </div>
 
-          <div className="grid grid-cols-12 gap-4 px-6 py-4 border-b border-[#e2e2e2] bg-[#fdfdfd] text-xs font-bold text-[#524435] tracking-wider uppercase">
+          <div className="grid grid-cols-12 gap-4 px-6 py-4 border-b border-[#e6dccb] bg-[#fdfaf4] text-xs font-bold text-[#524435] tracking-wider uppercase">
             <div className="col-span-4">Entregador</div>
             <div className="col-span-3">Contato</div>
             <div className="col-span-2">Status</div>
@@ -243,13 +243,13 @@ export default function EntregadoresPage() {
 
           <div className="flex-col">
             {currentItems.map((c) => (
-              <div key={c.id} className="grid grid-cols-12 gap-4 px-6 py-4 border-b border-[#f0f0f0] last:border-0 hover:bg-[#fcfcfc] transition-colors items-center">
+              <div key={c.id} className="grid grid-cols-12 gap-4 px-6 py-4 border-b border-[#f3ece0] last:border-0 hover:bg-[#fdfaf4] transition-colors items-center">
                 
                 <div className="col-span-4 flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-full bg-[#f0f0f0] text-[#524435] font-bold text-sm flex items-center justify-center shrink-0 border border-[#e2e2e2]">
+                  <div className="w-10 h-10 rounded-full bg-[#f3ece0] text-[#524435] font-bold text-sm flex items-center justify-center shrink-0 border border-[#e6dccb]">
                     {getInitials(c.name)}
                   </div>
-                  <p className="font-bold text-[#1f1f1f] text-sm truncate">{c.name}</p>
+                  <p className="font-bold text-[#1c1410] text-sm truncate">{c.name}</p>
                 </div>
 
                 <div className="col-span-3 flex flex-col justify-center text-xs">
@@ -262,18 +262,18 @@ export default function EntregadoresPage() {
                     className={`px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider transition-colors ${
                     c.status === "Livre" ? "bg-[#bbf7d0] text-[#166534] hover:bg-green-300" : 
                     c.status === "Em Rota" ? "bg-[#fed7aa] text-[#c2410c] hover:bg-orange-300" : 
-                    "bg-[#e2e2e2] text-[#524435] hover:bg-[#d1d1d1]"
+                    "bg-[#e6dccb] text-[#524435] hover:bg-[#d9ccb8]"
                   }`}>
                     {c.status}
                   </button>
                 </div>
 
                 <div className="col-span-2 flex items-center justify-center">
-                  <span className="font-bold text-[#1f1f1f]">{c.totalDeliveries || 0}</span>
+                  <span className="font-bold text-[#1c1410]">{c.totalDeliveries || 0}</span>
                 </div>
 
                 <div className="col-span-1 flex items-center justify-center gap-2">
-                  <button onClick={() => handleDelete(c.id)} className="w-8 h-8 rounded-lg bg-[#f0f0f0] text-[#a0a0a0] flex items-center justify-center hover:bg-[#ffebee] hover:text-[#c62828] transition-colors">
+                  <button onClick={() => handleDelete(c.id)} className="w-8 h-8 rounded-lg bg-[#f3ece0] text-[#8a7c70] flex items-center justify-center hover:bg-[#ffebee] hover:text-[#c62828] transition-colors">
                     <Trash2 size={14} />
                   </button>
                 </div>
@@ -282,7 +282,7 @@ export default function EntregadoresPage() {
             ))}
 
             {currentItems.length === 0 && (
-              <div className="p-12 flex flex-col items-center justify-center text-[#a0a0a0]">
+              <div className="p-12 flex flex-col items-center justify-center text-[#8a7c70]">
                 <Bike size={48} className="mb-4 opacity-20" />
                 <p>Nenhum entregador cadastrado.</p>
               </div>
@@ -290,22 +290,22 @@ export default function EntregadoresPage() {
           </div>
 
           {/* Pagination */}
-          <div className="p-4 bg-white border-t border-[#e2e2e2] flex justify-between items-center text-sm">
-            <p className="text-[#a0a0a0]">
+          <div className="p-4 bg-white border-t border-[#e6dccb] flex justify-between items-center text-sm">
+            <p className="text-[#8a7c70]">
               Mostrando {currentItems.length} de {couriers.length} entregadores
             </p>
             <div className="flex gap-2">
               <button 
                 onClick={() => setCurrentPage(p => Math.max(1, p - 1))}
                 disabled={currentPage === 1}
-                className="w-8 h-8 flex items-center justify-center border border-[#e2e2e2] rounded-md disabled:opacity-50 hover:bg-[#f9f9f9]"
+                className="w-8 h-8 flex items-center justify-center border border-[#e6dccb] rounded-md disabled:opacity-50 hover:bg-[#fbf8f2]"
               >
                 {'<'}
               </button>
               <button 
                 onClick={() => setCurrentPage(p => Math.min(totalPages, p + 1))}
                 disabled={currentPage === totalPages || totalPages === 0}
-                className="w-8 h-8 flex items-center justify-center border border-[#e2e2e2] rounded-md disabled:opacity-50 hover:bg-[#f9f9f9]"
+                className="w-8 h-8 flex items-center justify-center border border-[#e6dccb] rounded-md disabled:opacity-50 hover:bg-[#fbf8f2]"
               >
                 {'>'}
               </button>
@@ -316,56 +316,56 @@ export default function EntregadoresPage() {
         {/* RIGHT COLUMN */}
         <div className="flex flex-col gap-6">
           {/* Map View */}
-          <div className="bg-white rounded-2xl border border-[#e2e2e2] shadow-[0_2px_10px_rgba(0,0,0,0.02)] p-5">
+          <div className="bg-white rounded-2xl border border-[#e6dccb] shadow-[0_2px_10px_rgba(0,0,0,0.02)] p-5">
             <div className="flex justify-between items-center mb-4">
-              <h3 className="font-bold text-[#1f1f1f] flex items-center gap-2">
-                <Map size={18} className="text-[#d48806]"/> Monitoramento em Tempo Real
+              <h3 className="font-bold text-[#1c1410] flex items-center gap-2">
+                <Map size={18} className="text-[#b97a12]"/> Monitoramento em Tempo Real
               </h3>
-              <button className="text-xs font-bold text-[#d48806] hover:underline">Ver Mapa Cheio</button>
+              <button className="text-xs font-bold text-[#b97a12] hover:underline">Ver Mapa Cheio</button>
             </div>
             
-            <div className="w-full h-48 bg-[#e8e8e8] rounded-xl overflow-hidden relative border border-[#e2e2e2] flex items-center justify-center">
+            <div className="w-full h-48 bg-[#efe6d6] rounded-xl overflow-hidden relative border border-[#e6dccb] flex items-center justify-center">
               {/* Fake Map Elements */}
-              <div className="absolute inset-0 opacity-30" style={{ backgroundImage: 'radial-gradient(#1f1f1f 1px, transparent 1px)', backgroundSize: '20px 20px' }}></div>
+              <div className="absolute inset-0 opacity-30" style={{ backgroundImage: 'radial-gradient(#1c1410 1px, transparent 1px)', backgroundSize: '20px 20px' }}></div>
               <div className="absolute w-[200px] h-[4px] bg-[#dcfce7] rotate-12 -ml-12" />
               <div className="absolute w-[150px] h-[4px] bg-[#dcfce7] -rotate-45 mt-16 ml-20" />
               
-              <div className="absolute w-12 h-12 bg-black rounded-full flex items-center justify-center shadow-lg border-2 border-[#d48806]">
-                <Bike size={20} className="text-[#d48806]" />
+              <div className="absolute w-12 h-12 bg-black rounded-full flex items-center justify-center shadow-lg border-2 border-[#b97a12]">
+                <Bike size={20} className="text-[#b97a12]" />
               </div>
               <div className="absolute mt-16 text-[10px] font-bold bg-white px-2 py-0.5 rounded shadow-sm">LOJA SEDE</div>
               
               <div className="absolute w-3 h-3 bg-[#166534] rounded-full mt-24 ml-40 shadow-md border-2 border-white" />
-              <div className="absolute -mt-10 ml-40 bg-white shadow-lg border border-[#e2e2e2] rounded-md px-3 py-1 flex flex-col gap-1 z-10">
-                <span className="text-[10px] font-bold text-[#1f1f1f]">Pedido #4021</span>
+              <div className="absolute -mt-10 ml-40 bg-white shadow-lg border border-[#e6dccb] rounded-md px-3 py-1 flex flex-col gap-1 z-10">
+                <span className="text-[10px] font-bold text-[#1c1410]">Pedido #4021</span>
               </div>
             </div>
           </div>
 
           {/* Active Deliveries List */}
-          <div className="bg-white rounded-2xl border border-[#e2e2e2] shadow-[0_2px_10px_rgba(0,0,0,0.02)] flex flex-col">
-            <div className="p-5 border-b border-[#e2e2e2]">
-              <h3 className="font-bold text-[#1f1f1f]">Pedidos em Rota</h3>
+          <div className="bg-white rounded-2xl border border-[#e6dccb] shadow-[0_2px_10px_rgba(0,0,0,0.02)] flex flex-col">
+            <div className="p-5 border-b border-[#e6dccb]">
+              <h3 className="font-bold text-[#1c1410]">Pedidos em Rota</h3>
             </div>
             
             <div className="flex flex-col p-2">
               {ordersOnTheWay.map((o, i) => {
                 const courier = couriers.find(c => c.id === o.courierId);
                 return (
-                  <div key={o.id} className="p-3 hover:bg-[#f9f9f9] transition-colors rounded-xl flex gap-3 items-start border-b border-[#f0f0f0] last:border-0">
-                    <div className="w-8 h-8 rounded-full bg-[#fff8e1] flex items-center justify-center text-[#d48806] shrink-0">
+                  <div key={o.id} className="p-3 hover:bg-[#fbf8f2] transition-colors rounded-xl flex gap-3 items-start border-b border-[#f3ece0] last:border-0">
+                    <div className="w-8 h-8 rounded-full bg-[#fff8e1] flex items-center justify-center text-[#b97a12] shrink-0">
                       <Bike size={14} />
                     </div>
                     <div className="flex-1 min-w-0">
                       <div className="flex justify-between items-center mb-1">
-                        <span className="font-bold text-sm text-[#1f1f1f] truncate">{courier?.name || "Sem entregador"}</span>
+                        <span className="font-bold text-sm text-[#1c1410] truncate">{courier?.name || "Sem entregador"}</span>
                         <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-[#fed7aa] text-[#c2410c] uppercase">A Caminho</span>
                       </div>
                       <p className="text-xs text-[#524435] truncate mb-2">
                         Pedido #{o.id.slice(-4).toUpperCase()} • {o.address?.neighborhood || "Endereço oculto"}
                       </p>
-                      <div className="w-full bg-[#f0f0f0] rounded-full h-1.5">
-                        <div className="bg-[#d48806] h-1.5 rounded-full" style={{ width: '60%' }}></div>
+                      <div className="w-full bg-[#f3ece0] rounded-full h-1.5">
+                        <div className="bg-[#b97a12] h-1.5 rounded-full" style={{ width: '60%' }}></div>
                       </div>
                     </div>
                   </div>
@@ -373,7 +373,7 @@ export default function EntregadoresPage() {
               })}
 
               {ordersOnTheWay.length === 0 && (
-                <div className="p-6 flex flex-col items-center justify-center text-[#a0a0a0]">
+                <div className="p-6 flex flex-col items-center justify-center text-[#8a7c70]">
                   <Navigation size={24} className="mb-2 opacity-50" />
                   <p className="text-sm">Nenhum pedido em rota.</p>
                 </div>
@@ -381,14 +381,14 @@ export default function EntregadoresPage() {
               
               {/* Próximo na fila */}
               {waitingPickup > 0 && (
-                <div className="p-3 mt-2 opacity-50 flex gap-3 items-start border-t border-[#f0f0f0]">
-                  <div className="w-8 h-8 rounded-full bg-[#f0f0f0] flex items-center justify-center text-[#524435] shrink-0">
+                <div className="p-3 mt-2 opacity-50 flex gap-3 items-start border-t border-[#f3ece0]">
+                  <div className="w-8 h-8 rounded-full bg-[#f3ece0] flex items-center justify-center text-[#524435] shrink-0">
                     <Clock size={14} />
                   </div>
                   <div className="flex-1 min-w-0">
                     <div className="flex justify-between items-center mb-1">
-                      <span className="font-bold text-sm text-[#1f1f1f] truncate">Próximo na fila...</span>
-                      <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-[#e2e2e2] text-[#524435] uppercase">Aguardando</span>
+                      <span className="font-bold text-sm text-[#1c1410] truncate">Próximo na fila...</span>
+                      <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-[#e6dccb] text-[#524435] uppercase">Aguardando</span>
                     </div>
                     <p className="text-xs text-[#524435] truncate">
                       {waitingPickup} pedido(s) pronto(s) para coleta
@@ -404,25 +404,25 @@ export default function EntregadoresPage() {
       {isModalOpen && (
         <div className="fixed inset-0 bg-black/60 z-[100] flex items-center justify-center p-4 print:hidden">
           <form onSubmit={handleAddCourier} className="bg-white rounded-2xl w-[90%] sm:w-[450px] flex flex-col p-6 shadow-2xl overflow-hidden">
-            <h2 className="text-xl font-bold text-[#1f1f1f] mb-4">Novo Entregador</h2>
+            <h2 className="text-xl font-bold text-[#1c1410] mb-4">Novo Entregador</h2>
             
-            <label className="block text-sm font-bold text-[#1f1f1f] mb-2">Nome Completo *</label>
+            <label className="block text-sm font-bold text-[#1c1410] mb-2">Nome Completo *</label>
             <input 
               type="text" required value={name} onChange={e => setName(e.target.value)}
-              className="w-full border border-[#e2e2e2] rounded-xl p-3 outline-none focus:border-[#d48806] mb-4"
+              className="w-full border border-[#e6dccb] rounded-xl p-3 outline-none focus:border-[#b97a12] mb-4"
               placeholder="Ex: João Silva"
             />
 
-            <label className="block text-sm font-bold text-[#1f1f1f] mb-2">Telefone / WhatsApp</label>
+            <label className="block text-sm font-bold text-[#1c1410] mb-2">Telefone / WhatsApp</label>
             <input 
               type="tel" value={phone} onChange={e => setPhone(e.target.value)}
-              className="w-full border border-[#e2e2e2] rounded-xl p-3 outline-none focus:border-[#d48806] mb-6"
+              className="w-full border border-[#e6dccb] rounded-xl p-3 outline-none focus:border-[#b97a12] mb-6"
               placeholder="(11) 99999-9999"
             />
 
-            <div className="flex justify-end gap-3 pt-4 border-t border-[#f0f0f0]">
-              <button type="button" onClick={() => setIsModalOpen(false)} className="px-5 py-2 text-[#524435] font-bold hover:bg-[#f0f0f0] rounded-xl transition-colors">Cancelar</button>
-              <button type="submit" disabled={isSubmitting} className="px-5 py-2 bg-[#d48806] hover:bg-[#b87300] text-white rounded-xl font-bold flex items-center gap-2 transition-colors">
+            <div className="flex justify-end gap-3 pt-4 border-t border-[#f3ece0]">
+              <button type="button" onClick={() => setIsModalOpen(false)} className="px-5 py-2 text-[#524435] font-bold hover:bg-[#f3ece0] rounded-xl transition-colors">Cancelar</button>
+              <button type="submit" disabled={isSubmitting} className="px-5 py-2 bg-[#b97a12] hover:bg-[#b87300] text-white rounded-xl font-bold flex items-center gap-2 transition-colors">
                 {isSubmitting ? <Loader2 size={16} className="animate-spin" /> : null} Salvar
               </button>
             </div>

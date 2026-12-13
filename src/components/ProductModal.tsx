@@ -128,11 +128,11 @@ export function ProductModal({ isOpen, onClose, productToEdit, categories }: Pro
   return (
     <div className="fixed inset-0 bg-black/60 z-[100] flex items-center justify-center p-4">
       <div className="bg-white rounded-2xl w-[90%] sm:w-[600px] max-h-[90vh] overflow-y-auto shadow-2xl flex flex-col">
-        <div className="sticky top-0 bg-white border-b border-[#e2e2e2] p-6 flex justify-between items-center z-10">
-          <h2 className="text-xl font-bold text-[#1f1f1f]">
+        <div className="sticky top-0 bg-white border-b border-[#e6dccb] p-6 flex justify-between items-center z-10">
+          <h2 className="text-xl font-bold text-[#1c1410]">
             {productToEdit ? "Editar Produto" : "Novo Produto"}
           </h2>
-          <button onClick={onClose} className="p-2 text-[#a0a0a0] hover:text-[#1f1f1f] rounded-lg transition-colors">
+          <button onClick={onClose} className="p-2 text-[#8a7c70] hover:text-[#1c1410] rounded-lg transition-colors">
             <X size={24} />
           </button>
         </div>
@@ -140,9 +140,9 @@ export function ProductModal({ isOpen, onClose, productToEdit, categories }: Pro
         <form onSubmit={handleSubmit} className="p-6 flex flex-col gap-6">
           {/* Foto */}
           <div>
-            <label className="block text-sm font-bold text-[#1f1f1f] mb-2">Foto do Produto</label>
+            <label className="block text-sm font-bold text-[#1c1410] mb-2">Foto do Produto</label>
             <div className="flex items-center gap-6">
-              <div className="w-32 h-32 rounded-xl border-2 border-dashed border-[#e2e2e2] flex items-center justify-center bg-[#f9f9f9] overflow-hidden relative">
+              <div className="w-32 h-32 rounded-xl border-2 border-dashed border-[#e6dccb] flex items-center justify-center bg-[#fbf8f2] overflow-hidden relative">
                 {imagePreview ? (
                   <img 
                     src={imagePreview.startsWith('http') || imagePreview.startsWith('blob') ? imagePreview : `/${imagePreview.replace(/^\//, '')}`} 
@@ -152,13 +152,13 @@ export function ProductModal({ isOpen, onClose, productToEdit, categories }: Pro
                       e.currentTarget.style.display = 'none';
                       e.currentTarget.parentElement?.classList.add('flex', 'items-center', 'justify-center');
                       const icon = document.createElement('div');
-                      icon.className = 'text-[#a0a0a0] text-xs font-bold text-center p-2';
+                      icon.className = 'text-[#8a7c70] text-xs font-bold text-center p-2';
                       icon.innerText = 'IMAGEM\nINDISPONÍVEL';
                       e.currentTarget.parentElement?.appendChild(icon);
                     }}
                   />
                 ) : (
-                  <Upload size={32} className="text-[#a0a0a0]" />
+                  <Upload size={32} className="text-[#8a7c70]" />
                 )}
                 <input 
                   type="file" 
@@ -167,8 +167,8 @@ export function ProductModal({ isOpen, onClose, productToEdit, categories }: Pro
                   className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
                 />
               </div>
-              <div className="flex-1 text-sm text-[#a0a0a0]">
-                <p className="font-semibold text-[#1f1f1f]">Clique no quadrado para adicionar foto.</p>
+              <div className="flex-1 text-sm text-[#8a7c70]">
+                <p className="font-semibold text-[#1c1410]">Clique no quadrado para adicionar foto.</p>
                 <p className="mt-1">Tamanho recomendado: 500x500px.</p>
                 <p>Formatos: JPG, PNG ou WEBP.</p>
               </div>
@@ -177,23 +177,23 @@ export function ProductModal({ isOpen, onClose, productToEdit, categories }: Pro
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div>
-              <label className="block text-sm font-bold text-[#1f1f1f] mb-2">Nome do Produto *</label>
+              <label className="block text-sm font-bold text-[#1c1410] mb-2">Nome do Produto *</label>
               <input 
                 type="text" 
                 required
                 value={name}
                 onChange={e => setName(e.target.value)}
                 placeholder="Ex: Porção de Fritas"
-                className="w-full border border-[#e2e2e2] rounded-lg p-3 text-sm outline-none focus:border-[#d48806]"
+                className="w-full border border-[#e6dccb] rounded-lg p-3 text-sm outline-none focus:border-[#b97a12]"
               />
             </div>
             <div>
-              <label className="block text-sm font-bold text-[#1f1f1f] mb-2">Categoria *</label>
+              <label className="block text-sm font-bold text-[#1c1410] mb-2">Categoria *</label>
               <select 
                 value={category}
                 onChange={e => setCategory(e.target.value)}
                 required
-                className="w-full border border-[#e2e2e2] rounded-lg p-3 text-sm outline-none focus:border-[#d48806] bg-white"
+                className="w-full border border-[#e6dccb] rounded-lg p-3 text-sm outline-none focus:border-[#b97a12] bg-white"
               >
                 {categories.length === 0 && <option value="">Sem categorias criadas</option>}
                 {categories.map(cat => (
@@ -204,18 +204,18 @@ export function ProductModal({ isOpen, onClose, productToEdit, categories }: Pro
           </div>
 
           <div>
-            <label className="block text-sm font-bold text-[#1f1f1f] mb-2">Descrição Curta</label>
+            <label className="block text-sm font-bold text-[#1c1410] mb-2">Descrição Curta</label>
             <textarea 
               value={description}
               required
               onChange={e => setDescription(e.target.value)}
               placeholder="Ex: Batata frita crocante com queijo e bacon..."
-              className="w-full border border-[#e2e2e2] rounded-lg p-3 text-sm outline-none focus:border-[#d48806] min-h-[80px]"
+              className="w-full border border-[#e6dccb] rounded-lg p-3 text-sm outline-none focus:border-[#b97a12] min-h-[80px]"
             />
           </div>
 
           <div>
-            <label className="block text-sm font-bold text-[#1f1f1f] mb-2">Preço Base (R$) *</label>
+            <label className="block text-sm font-bold text-[#1c1410] mb-2">Preço Base (R$) *</label>
             <input 
               type="number" 
               step="0.01"
@@ -224,16 +224,16 @@ export function ProductModal({ isOpen, onClose, productToEdit, categories }: Pro
               value={price}
               onChange={e => setPrice(e.target.value)}
               placeholder="0.00"
-              className="w-full md:w-1/3 border border-[#e2e2e2] rounded-lg p-3 text-sm outline-none focus:border-[#d48806]"
+              className="w-full md:w-1/3 border border-[#e6dccb] rounded-lg p-3 text-sm outline-none focus:border-[#b97a12]"
             />
           </div>
 
           <label className="text-sm font-bold">Ingredientes (separados por vírgula)<input className="block w-full border rounded-lg p-3 mt-2 font-normal" value={ingredients} onChange={e => setIngredients(e.target.value)} placeholder="Batata, queijo, bacon" /></label>
-          <div className="pt-4 border-t border-[#e2e2e2] flex justify-end gap-3 mt-4">
+          <div className="pt-4 border-t border-[#e6dccb] flex justify-end gap-3 mt-4">
             <button 
               type="button"
               onClick={onClose}
-              className="px-6 py-2.5 text-[#524435] font-bold hover:bg-[#e2e2e2] rounded-lg transition-colors"
+              className="px-6 py-2.5 text-[#524435] font-bold hover:bg-[#e6dccb] rounded-lg transition-colors"
             >
               Cancelar
             </button>
