@@ -98,7 +98,7 @@ export default function DashboardPage() {
   if (isLoading) {
     return (
       <div className="flex items-center justify-center h-full">
-        <div className="w-8 h-8 border-4 border-[#d48806] border-t-transparent rounded-full animate-spin" />
+        <div className="w-8 h-8 border-4 border-[#b97a12] border-t-transparent rounded-full animate-spin" />
       </div>
     );
   }
@@ -107,7 +107,7 @@ export default function DashboardPage() {
     <div className="flex flex-col gap-6 h-full pb-8 overflow-y-auto">
       <div className="flex justify-between items-center">
         <div>
-          <h1 className="text-3xl font-bold text-[#1f1f1f]">Visão Geral</h1>
+          <h1 className="text-3xl font-bold text-[#1c1410]">Visão Geral</h1>
           <p className="text-[#524435] mt-1">
             Acompanhe o desempenho da Choperia 820 em tempo real.
           </p>
@@ -116,57 +116,57 @@ export default function DashboardPage() {
 
       {/* Cards Superiores */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-        <div className="bg-white p-6 rounded-2xl border border-[#e2e2e2] shadow-sm flex items-start gap-4">
+        <div className="bg-white p-6 rounded-2xl border border-[#e6dccb] shadow-sm flex items-start gap-4">
           <div className="w-12 h-12 rounded-xl bg-[#dcfce7] flex items-center justify-center text-[#166534] shrink-0">
             <DollarSign size={24} />
           </div>
           <div>
-            <h3 className="text-xs font-bold text-[#a0a0a0] uppercase tracking-wider mb-1">
+            <h3 className="text-xs font-bold text-[#8a7c70] uppercase tracking-wider mb-1">
               Faturamento Hoje
             </h3>
-            <p className="text-2xl font-black text-[#1f1f1f]">
+            <p className="text-2xl font-black text-[#1c1410]">
               R$ {todayRevenue.toFixed(2).replace(".", ",")}
             </p>
           </div>
         </div>
 
-        <div className="bg-white p-6 rounded-2xl border border-[#e2e2e2] shadow-sm flex items-start gap-4">
+        <div className="bg-white p-6 rounded-2xl border border-[#e6dccb] shadow-sm flex items-start gap-4">
           <div className="w-12 h-12 rounded-xl bg-[#fef08a] flex items-center justify-center text-[#854d0e] shrink-0">
             <ShoppingBag size={24} />
           </div>
           <div>
-            <h3 className="text-xs font-bold text-[#a0a0a0] uppercase tracking-wider mb-1">
+            <h3 className="text-xs font-bold text-[#8a7c70] uppercase tracking-wider mb-1">
               Pedidos Hoje
             </h3>
-            <p className="text-2xl font-black text-[#1f1f1f]">
+            <p className="text-2xl font-black text-[#1c1410]">
               {todayCount}
             </p>
           </div>
         </div>
 
-        <div className="bg-white p-6 rounded-2xl border border-[#e2e2e2] shadow-sm flex items-start gap-4">
+        <div className="bg-white p-6 rounded-2xl border border-[#e6dccb] shadow-sm flex items-start gap-4">
           <div className="w-12 h-12 rounded-xl bg-[#e0e7ff] flex items-center justify-center text-[#3730a3] shrink-0">
             <Activity size={24} />
           </div>
           <div>
-            <h3 className="text-xs font-bold text-[#a0a0a0] uppercase tracking-wider mb-1">
+            <h3 className="text-xs font-bold text-[#8a7c70] uppercase tracking-wider mb-1">
               Ticket Médio
             </h3>
-            <p className="text-2xl font-black text-[#1f1f1f]">
+            <p className="text-2xl font-black text-[#1c1410]">
               R$ {ticketMedio.toFixed(2).replace(".", ",")}
             </p>
           </div>
         </div>
 
-        <div className="bg-white p-6 rounded-2xl border border-[#e2e2e2] shadow-sm flex items-start gap-4">
+        <div className="bg-white p-6 rounded-2xl border border-[#e6dccb] shadow-sm flex items-start gap-4">
           <div className="w-12 h-12 rounded-xl bg-[#ffebee] flex items-center justify-center text-[#c62828] shrink-0">
             <TrendingUp size={24} />
           </div>
           <div>
-            <h3 className="text-xs font-bold text-[#a0a0a0] uppercase tracking-wider mb-1">
+            <h3 className="text-xs font-bold text-[#8a7c70] uppercase tracking-wider mb-1">
               Projeção Mensal
             </h3>
-            <p className="text-2xl font-black text-[#1f1f1f]">
+            <p className="text-2xl font-black text-[#1c1410]">
               R$ {(todayRevenue * 30).toFixed(2).replace(".", ",")}
             </p>
           </div>
@@ -175,32 +175,32 @@ export default function DashboardPage() {
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* Gráfico */}
-        <div className="lg:col-span-2 bg-white rounded-2xl border border-[#e2e2e2] shadow-sm p-6">
-          <h3 className="text-lg font-bold text-[#1f1f1f] mb-6">Faturamento — Últimos 7 Dias</h3>
+        <div className="lg:col-span-2 bg-white rounded-2xl border border-[#e6dccb] shadow-sm p-6">
+          <h3 className="text-lg font-bold text-[#1c1410] mb-6">Faturamento — Últimos 7 Dias</h3>
           <div className="h-72 w-full">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={last7DaysData} margin={{ top: 0, right: 0, left: -20, bottom: 0 }}>
-                <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#f0f0f0" />
-                <XAxis dataKey="name" axisLine={false} tickLine={false} tick={{ fill: '#a0a0a0', fontSize: 12 }} dy={10} />
-                <YAxis axisLine={false} tickLine={false} tick={{ fill: '#a0a0a0', fontSize: 12 }} tickFormatter={(val) => `R$ ${val}`} />
+                <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#f3ece0" />
+                <XAxis dataKey="name" axisLine={false} tickLine={false} tick={{ fill: '#8a7c70', fontSize: 12 }} dy={10} />
+                <YAxis axisLine={false} tickLine={false} tick={{ fill: '#8a7c70', fontSize: 12 }} tickFormatter={(val) => `R$ ${val}`} />
                 <Tooltip 
-                  cursor={{ fill: '#f9f9f9' }}
-                  contentStyle={{ borderRadius: '12px', border: '1px solid #e2e2e2', boxShadow: '0 4px 6px -1px rgb(0 0 0 / 0.1)' }}
+                  cursor={{ fill: '#fbf8f2' }}
+                  contentStyle={{ borderRadius: '12px', border: '1px solid #e6dccb', boxShadow: '0 4px 6px -1px rgb(0 0 0 / 0.1)' }}
                   formatter={(value) => {
                     const numericValue = typeof value === 'number' ? value : Number(value ?? 0);
                     return [`R$ ${numericValue.toFixed(2)}`, 'Faturamento'];
                   }}
                 />
-                <Bar dataKey="total" fill="#d48806" radius={[4, 4, 0, 0]} barSize={40} />
+                <Bar dataKey="total" fill="#b97a12" radius={[4, 4, 0, 0]} barSize={40} />
               </BarChart>
             </ResponsiveContainer>
           </div>
         </div>
 
         {/* Top Produtos */}
-        <div className="bg-white rounded-2xl border border-[#e2e2e2] shadow-sm p-6 flex flex-col">
-          <h3 className="text-lg font-bold text-[#1f1f1f] mb-4">Top 5 Produtos</h3>
-          <p className="text-xs text-[#a0a0a0] mb-4">Baseado no histórico recente</p>
+        <div className="bg-white rounded-2xl border border-[#e6dccb] shadow-sm p-6 flex flex-col">
+          <h3 className="text-lg font-bold text-[#1c1410] mb-4">Top 5 Produtos</h3>
+          <p className="text-xs text-[#8a7c70] mb-4">Baseado no histórico recente</p>
           
           <div className="flex-1 flex flex-col gap-4">
             {topProducts.map((p, i) => (
@@ -209,12 +209,12 @@ export default function DashboardPage() {
                   i === 0 ? "bg-[#fef08a] text-[#854d0e]" : 
                   i === 1 ? "bg-[#e2e8f0] text-[#475569]" :
                   i === 2 ? "bg-[#fed7aa] text-[#c2410c]" :
-                  "bg-[#f0f0f0] text-[#a0a0a0]"
+                  "bg-[#f3ece0] text-[#8a7c70]"
                 }`}>
                   {i + 1}
                 </div>
                 <div className="flex-1 min-w-0">
-                  <p className="font-bold text-[#1f1f1f] text-sm truncate">{p.name}</p>
+                  <p className="font-bold text-[#1c1410] text-sm truncate">{p.name}</p>
                 </div>
                 <div className="text-sm font-black text-[#524435] shrink-0">
                   {p.qty}x
@@ -223,7 +223,7 @@ export default function DashboardPage() {
             ))}
 
             {topProducts.length === 0 && (
-              <div className="flex-1 flex items-center justify-center text-[#a0a0a0] text-sm">
+              <div className="flex-1 flex items-center justify-center text-[#8a7c70] text-sm">
                 Nenhum dado ainda.
               </div>
             )}

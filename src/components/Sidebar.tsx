@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
+import { useState } from "react";
 import { signOut } from "firebase/auth";
 import { auth } from "@/lib/firebase";
 import { 
@@ -13,12 +14,16 @@ import {
   LogOut, 
   LayoutDashboard,
   Settings,
-  UserSquare2
+  UserSquare2,
+  MoreHorizontal,
+  History,
+  X
 } from "lucide-react";
 
 export function Sidebar() {
   const pathname = usePathname();
   const router = useRouter();
+  const [moreOpen, setMoreOpen] = useState(false);
 
   const handleLogout = async () => {
     await signOut(auth);
@@ -29,7 +34,7 @@ export function Sidebar() {
   const navItems = [
     { name: "Visão Geral", path: "/admin/dashboard", icon: LayoutDashboard },
     { name: "Pedidos", path: "/admin/dashboard/pedidos", icon: ClipboardList },
-{ name: "Histórico", path: "/admin/dashboard/historico", icon: ClipboardList },
+{ name: "Histórico", path: "/admin/dashboard/historico", icon: History },
     { name: "Cardápio", path: "/admin/dashboard/cardapio", icon: BookOpen },
     { name: "Clientes", path: "/admin/dashboard/clientes", icon: Users },
     { name: "Equipe", path: "/admin/dashboard/funcionarios", icon: UserSquare2 },
@@ -41,65 +46,92 @@ export function Sidebar() {
     "/admin/dashboard",
     "/admin/dashboard/pedidos",
     "/admin/dashboard/cardapio",
-    "/admin/dashboard/financeiro",
-    "/admin/dashboard/configuracoes",
+    "/admin/dashboard/historico",
   ].includes(item.path));
+  const moreItems = navItems.filter((item) => !mobileNavItems.includes(item));
+  const moreActive = moreItems.some((item) => item.path === pathname);
 
   return (
     <>
-    <aside className="hidden md:flex w-64 bg-[#1f1f1f] text-white flex-col h-full shrink-0 border-r border-[#2a2c2c] print:hidden">
-      <div className="p-6">
-        <h2 className="text-3xl font-bold text-[#d48806]">Choperia 820</h2>
-        <p className="text-[#a0a0a0] text-sm mt-1">Painel de Controle</p>
-      </div>
+    <aside className="hidden md:flex w-64 bg-[#1c1410] text-[#f6f0e4] flex-col h-full shrink-0 print:hidden">
+      <Link href="/admin/dashboard" className="flex items-center gap-3 px-5 pt-6 pb-5">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/assets/images/logo-820.png" alt="" className="h-11 w-auto object-contain" />
+        <span>
+          <span className="block text-[22px] leading-none font-semibold" style={{ fontFamily: "var(--font-display), Georgia, serif", fontVariantNumeric: "lining-nums", letterSpacing: "0.04em" }}>CHOPERIA 820</span>
+          <span className="mt-1 block text-xs tracking-[0.14em] uppercase text-[#a8998a]">Painel</span>
+        </span>
+      </Link>
 
-      <nav className="flex-1 py-4 flex flex-col gap-1">
+      <nav className="flex-1 overflow-y-auto px-3 py-2 flex flex-col gap-1" aria-label="Painel">
         {navItems.map((item) => {
           const isActive = pathname === item.path;
           return (
             <Link
               key={item.path}
               href={item.path}
-              className={`flex items-center gap-4 px-6 py-3 transition-colors relative ${
-                isActive ? "bg-[#2f3131] text-white" : "text-[#a0a0a0] hover:bg-[#2a2c2c] hover:text-white"
+              aria-current={isActive ? "page" : undefined}
+              className={`flex items-center gap-3 rounded-xl px-4 min-h-11 text-[15px] transition-colors duration-200 ${
+                isActive ? "bg-[#e3a52b] text-[#1c1410] font-semibold" : "text-[#c9bcab] hover:bg-white/[0.07] hover:text-white"
               }`}
             >
-              {isActive && (
-                <div className="absolute left-0 top-0 bottom-0 w-1 bg-[#d48806] rounded-r-md" />
-              )}
-              <item.icon size={24} className={isActive ? "text-[#d48806]" : "text-[#a0a0a0]"} />
-              <span className="font-semibold">{item.name}</span>
+              <item.icon size={19} strokeWidth={isActive ? 2.4 : 1.9} />
+              <span>{item.name}</span>
             </Link>
           );
         })}
       </nav>
 
-      <div className="p-4">
+      <div className="p-3 border-t border-white/10">
         <button
           onClick={handleLogout}
-          className="flex items-center gap-4 px-6 py-4 w-full text-left text-[#a0a0a0] hover:bg-[#ba1a1a]/10 hover:text-[#ba1a1a] transition-colors rounded-xl"
+          className="flex items-center gap-3 rounded-xl px-4 min-h-11 w-full text-left text-[15px] text-[#c9bcab] hover:bg-[#b23a2b]/20 hover:text-[#ffab9e] transition-colors"
         >
-          <LogOut size={24} />
-          <span className="font-semibold">Sair</span>
+          <LogOut size={19} />
+          <span>Sair</span>
         </button>
       </div>
     </aside>
-    <nav className="fixed inset-x-0 bottom-0 z-50 grid grid-cols-5 border-t border-[#e2e2e2] bg-white px-1 pb-[max(env(safe-area-inset-bottom),0.25rem)] pt-1 shadow-[0_-8px_24px_rgba(31,31,31,0.08)] md:hidden print:hidden">
+    {moreOpen && (
+      <div className="fixed inset-0 z-[60] md:hidden print:hidden" role="dialog" aria-modal="true" aria-label="Mais seções">
+        <button className="absolute inset-0 bg-[#1c1410]/60 backdrop-blur-sm" aria-label="Fechar" onClick={() => setMoreOpen(false)} />
+        <div className="absolute inset-x-0 bottom-0 rounded-t-3xl bg-white p-4 pb-[max(env(safe-area-inset-bottom),1rem)] shadow-2xl">
+          <div className="mb-3 flex items-center justify-between px-2">
+            <h2 className="text-2xl font-medium text-[#1c1410]">Mais seções</h2>
+            <button onClick={() => setMoreOpen(false)} aria-label="Fechar" className="grid h-11 w-11 place-items-center rounded-full bg-[#f3ece0] text-[#1c1410]"><X size={20} /></button>
+          </div>
+          <div className="grid grid-cols-2 gap-2">
+            {moreItems.map((item) => (
+              <Link key={item.path} href={item.path} onClick={() => setMoreOpen(false)} className={`flex min-h-14 items-center gap-3 rounded-2xl px-4 text-[15px] font-semibold ${pathname === item.path ? "bg-[#e3a52b] text-[#1c1410]" : "bg-[#fbf8f2] text-[#1c1410]"}`}>
+                <item.icon size={19} /> {item.name}
+              </Link>
+            ))}
+            <button onClick={handleLogout} className="flex min-h-14 items-center gap-3 rounded-2xl bg-[#fbf8f2] px-4 text-left text-[15px] font-semibold text-[#b23a2b]"><LogOut size={19} /> Sair</button>
+          </div>
+        </div>
+      </div>
+    )}
+    <nav aria-label="Painel" className="fixed inset-x-0 bottom-0 z-50 grid grid-cols-5 border-t border-[#e6dccb] bg-white px-1 pb-[max(env(safe-area-inset-bottom),0.25rem)] pt-1 shadow-[0_-8px_24px_rgba(28,20,16,0.08)] md:hidden print:hidden">
       {mobileNavItems.map((item) => {
         const isActive = pathname === item.path;
         return (
           <Link
             key={item.path}
             href={item.path}
-            className={`flex min-h-14 flex-col items-center justify-center gap-1 rounded-xl text-[10px] font-bold transition-colors ${
-              isActive ? "bg-[#fff8e1] text-[#855300]" : "text-[#737373]"
+            aria-current={isActive ? "page" : undefined}
+            className={`flex min-h-14 flex-col items-center justify-center gap-1 rounded-xl text-[11px] font-semibold transition-colors ${
+              isActive ? "bg-[#fbefd6] text-[#1c1410]" : "text-[#8a7c70]"
             }`}
           >
-            <item.icon size={19} strokeWidth={isActive ? 2.5 : 2} />
+            <item.icon size={20} strokeWidth={isActive ? 2.5 : 2} />
             <span className="truncate">{item.name === "Visão Geral" ? "Início" : item.name}</span>
           </Link>
         );
       })}
+      <button onClick={() => setMoreOpen(true)} className={`flex min-h-14 flex-col items-center justify-center gap-1 rounded-xl text-[11px] font-semibold ${moreActive ? "bg-[#fbefd6] text-[#1c1410]" : "text-[#8a7c70]"}`}>
+        <MoreHorizontal size={20} />
+        <span>Mais</span>
+      </button>
     </nav>
     </>
   );

@@ -9,11 +9,11 @@ export default function DashboardLayout({
 }) {
   return (
     <DashboardAuthGuard>
-      <div className="flex h-screen w-full bg-[#f9f9f9] overflow-hidden font-sans">
+      <div className="flex h-screen w-full bg-[#fbf8f2] overflow-hidden font-sans">
         <Sidebar />
         <div className="flex min-w-0 flex-1 flex-col h-full overflow-hidden">
           <Header />
-          <main className="min-w-0 flex-1 overflow-y-auto bg-[#f9f9f9] p-4 pb-24 sm:p-6 sm:pb-24 lg:p-8 lg:pb-8">
+          <main className="min-w-0 flex-1 overflow-y-auto bg-[#fbf8f2] p-4 pb-24 sm:p-6 sm:pb-24 lg:p-8 lg:pb-8">
             {children}
           </main>
         </div>

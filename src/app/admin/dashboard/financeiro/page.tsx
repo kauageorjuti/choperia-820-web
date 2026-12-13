@@ -247,28 +247,28 @@ export default function FinanceiroPage() {
     }
   };
 
-  if (loading) return <div className="p-10 flex justify-center"><div className="animate-spin h-8 w-8 border-b-2 border-[#d48806] rounded-full"></div></div>;
+  if (loading) return <div className="p-10 flex justify-center"><div className="animate-spin h-8 w-8 border-b-2 border-[#b97a12] rounded-full"></div></div>;
 
   return (
     <div className="flex flex-col h-full gap-6 max-w-7xl mx-auto w-full">
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
         <div>
-          <h1 className="text-3xl font-bold text-[#1f1f1f]">Financeiro e Caixa</h1>
-          <p className="text-[#a0a0a0] mt-1">Gestão de faturamento, saídas e fechamento diário.</p>
+          <h1 className="text-3xl font-bold text-[#1c1410]">Financeiro e Caixa</h1>
+          <p className="text-[#8a7c70] mt-1">Gestão de faturamento, saídas e fechamento diário.</p>
         </div>
         <div className="flex gap-3">
           {isCaixaAberto ? (
             <>
               <button 
                 onClick={() => setIsSaidaModalOpen(true)}
-                className="flex items-center gap-2 bg-white border border-[#e2e2e2] text-[#1f1f1f] font-semibold px-5 py-2.5 rounded-lg shadow-sm hover:bg-[#f9f9f9] transition-colors"
+                className="flex items-center gap-2 bg-white border border-[#e6dccb] text-[#1c1410] font-semibold px-5 py-2.5 rounded-lg shadow-sm hover:bg-[#fbf8f2] transition-colors"
               >
                 <ArrowDownCircle size={18} className="text-[#e53935]" />
                 Registrar Saída (Sangria)
               </button>
               <button 
                 onClick={() => setIsFechamentoModalOpen(true)}
-                className="flex items-center gap-2 bg-[#1f1f1f] hover:bg-[#000000] text-white font-semibold px-5 py-2.5 rounded-lg shadow-sm transition-colors"
+                className="flex items-center gap-2 bg-[#1c1410] hover:bg-[#000000] text-white font-semibold px-5 py-2.5 rounded-lg shadow-sm transition-colors"
               >
                 <Store size={18} />
                 Fechar Caixa
@@ -277,7 +277,7 @@ export default function FinanceiroPage() {
           ) : (
             <button 
               onClick={() => setIsAberturaModalOpen(true)}
-              className="flex items-center gap-2 bg-[#d48806] hover:bg-[#b47000] text-white font-semibold px-5 py-2.5 rounded-lg shadow-sm transition-colors"
+              className="flex items-center gap-2 bg-[#b97a12] hover:bg-[#b47000] text-white font-semibold px-5 py-2.5 rounded-lg shadow-sm transition-colors"
             >
               <Wallet size={18} />
               Abrir Caixa do Dia
@@ -308,40 +308,40 @@ export default function FinanceiroPage() {
 
       {/* Cards de Resumo */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="bg-white p-5 rounded-2xl border border-[#e2e2e2] shadow-sm flex flex-col justify-between">
-          <div className="flex items-center justify-between text-[#a0a0a0] mb-2">
+        <div className="bg-white p-5 rounded-2xl border border-[#e6dccb] shadow-sm flex flex-col justify-between">
+          <div className="flex items-center justify-between text-[#8a7c70] mb-2">
             <span className="font-bold text-sm">Faturamento Bruto</span>
             <TrendingUp size={20} className="text-[#41af00]" />
           </div>
-          <div className="text-3xl font-black text-[#1f1f1f]">
+          <div className="text-3xl font-black text-[#1c1410]">
             R$ {totalSales.toFixed(2).replace('.', ',')}
           </div>
-          <p className="text-xs text-[#a0a0a0] mt-2">{validOrders.length} pedidos confirmados</p>
+          <p className="text-xs text-[#8a7c70] mt-2">{validOrders.length} pedidos confirmados</p>
         </div>
 
-        <div className="bg-white p-5 rounded-2xl border border-[#e2e2e2] shadow-sm flex flex-col justify-between">
-          <div className="flex items-center justify-between text-[#a0a0a0] mb-2">
+        <div className="bg-white p-5 rounded-2xl border border-[#e6dccb] shadow-sm flex flex-col justify-between">
+          <div className="flex items-center justify-between text-[#8a7c70] mb-2">
             <span className="font-bold text-sm">Vendas Virtuais (Pix/Cartão)</span>
             <ArrowUpCircle size={20} className="text-[#0288d1]" />
           </div>
-          <div className="text-3xl font-black text-[#1f1f1f]">
+          <div className="text-3xl font-black text-[#1c1410]">
             R$ {totalPixCard.toFixed(2).replace('.', ',')}
           </div>
         </div>
 
-        <div className="bg-white p-5 rounded-2xl border border-[#e2e2e2] shadow-sm flex flex-col justify-between relative overflow-hidden">
-          <div className="absolute top-0 right-0 w-2 h-full bg-[#d48806]" />
-          <div className="flex items-center justify-between text-[#a0a0a0] mb-2 pr-4">
+        <div className="bg-white p-5 rounded-2xl border border-[#e6dccb] shadow-sm flex flex-col justify-between relative overflow-hidden">
+          <div className="absolute top-0 right-0 w-2 h-full bg-[#b97a12]" />
+          <div className="flex items-center justify-between text-[#8a7c70] mb-2 pr-4">
             <span className="font-bold text-sm">Entradas em Dinheiro</span>
-            <Wallet size={20} className="text-[#d48806]" />
+            <Wallet size={20} className="text-[#b97a12]" />
           </div>
-          <div className="text-3xl font-black text-[#1f1f1f]">
+          <div className="text-3xl font-black text-[#1c1410]">
             R$ {totalCash.toFixed(2).replace('.', ',')}
           </div>
         </div>
 
-        <div className="bg-[#1f1f1f] p-5 rounded-2xl shadow-sm flex flex-col justify-between text-white">
-          <div className="flex items-center justify-between text-[#a0a0a0] mb-2">
+        <div className="bg-[#1c1410] p-5 rounded-2xl shadow-sm flex flex-col justify-between text-white">
+          <div className="flex items-center justify-between text-[#8a7c70] mb-2">
             <span className="font-bold text-sm text-white/80">Dinheiro Físico na Gaveta</span>
             <DollarSign size={20} className="text-white" />
           </div>
@@ -354,55 +354,55 @@ export default function FinanceiroPage() {
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mt-4">
         {/* Gráfico 7 dias */}
-        <div className="bg-white p-6 rounded-2xl border border-[#e2e2e2] shadow-sm lg:col-span-2 flex flex-col">
-          <h2 className="text-lg font-bold text-[#1f1f1f] mb-6">Faturamento (Últimos 7 dias)</h2>
+        <div className="bg-white p-6 rounded-2xl border border-[#e6dccb] shadow-sm lg:col-span-2 flex flex-col">
+          <h2 className="text-lg font-bold text-[#1c1410] mb-6">Faturamento (Últimos 7 dias)</h2>
           <div className="h-[300px] w-full">
             {historyData.length > 0 ? (
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={historyData}>
-                  <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#f0f0f0" />
-                  <XAxis dataKey="name" axisLine={false} tickLine={false} tick={{fill: '#a0a0a0', fontSize: 12}} dy={10} />
-                  <YAxis axisLine={false} tickLine={false} tick={{fill: '#a0a0a0', fontSize: 12}} dx={-10} tickFormatter={(value) => `R$${value}`} />
+                  <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#f3ece0" />
+                  <XAxis dataKey="name" axisLine={false} tickLine={false} tick={{fill: '#8a7c70', fontSize: 12}} dy={10} />
+                  <YAxis axisLine={false} tickLine={false} tick={{fill: '#8a7c70', fontSize: 12}} dx={-10} tickFormatter={(value) => `R$${value}`} />
                   <Tooltip 
-                    cursor={{fill: '#f9f9f9'}}
+                    cursor={{fill: '#fbf8f2'}}
                     contentStyle={{borderRadius: '12px', border: 'none', boxShadow: '0 4px 15px rgba(0,0,0,0.1)'}}
                   />
-                  <Bar dataKey="Total" fill="#d48806" radius={[4, 4, 0, 0]} maxBarSize={50} />
+                  <Bar dataKey="Total" fill="#b97a12" radius={[4, 4, 0, 0]} maxBarSize={50} />
                 </BarChart>
               </ResponsiveContainer>
             ) : (
-              <div className="h-full flex items-center justify-center text-[#a0a0a0]">Sem dados anteriores</div>
+              <div className="h-full flex items-center justify-center text-[#8a7c70]">Sem dados anteriores</div>
             )}
           </div>
         </div>
 
         {/* Resumo Detalhado da Gaveta */}
-        <div className="bg-white p-6 rounded-2xl border border-[#e2e2e2] shadow-sm flex flex-col">
-          <h2 className="text-lg font-bold text-[#1f1f1f] mb-6">Matemática da Gaveta</h2>
+        <div className="bg-white p-6 rounded-2xl border border-[#e6dccb] shadow-sm flex flex-col">
+          <h2 className="text-lg font-bold text-[#1c1410] mb-6">Matemática da Gaveta</h2>
           
           <div className="flex flex-col gap-4 flex-1">
             <div className="flex justify-between items-center text-sm">
-              <span className="text-[#a0a0a0] font-semibold">+ Troco Inicial</span>
+              <span className="text-[#8a7c70] font-semibold">+ Troco Inicial</span>
               <span className="font-bold">R$ {(cashflow?.initialChange || 0).toFixed(2).replace('.', ',')}</span>
             </div>
             <div className="flex justify-between items-center text-sm">
-              <span className="text-[#a0a0a0] font-semibold">+ Recebido em Dinheiro</span>
+              <span className="text-[#8a7c70] font-semibold">+ Recebido em Dinheiro</span>
               <span className="font-bold text-[#41af00]">R$ {totalCash.toFixed(2).replace('.', ',')}</span>
             </div>
             <div className="flex justify-between items-center text-sm">
-              <span className="text-[#a0a0a0] font-semibold">- Saídas / Despesas ({cashflow?.expenses?.length || 0})</span>
+              <span className="text-[#8a7c70] font-semibold">- Saídas / Despesas ({cashflow?.expenses?.length || 0})</span>
               <span className="font-bold text-[#e53935]">- R$ {totalExpenses.toFixed(2).replace('.', ',')}</span>
             </div>
             <div className="flex justify-between items-center text-sm">
-              <span className="text-[#a0a0a0] font-semibold">- Pagamento Motoboys (Taxas)</span>
+              <span className="text-[#8a7c70] font-semibold">- Pagamento Motoboys (Taxas)</span>
               <span className="font-bold text-[#e53935]">- R$ {totalDeliveryFees.toFixed(2).replace('.', ',')}</span>
             </div>
           </div>
 
-          <div className="pt-4 border-t border-[#f0f0f0] mt-4">
+          <div className="pt-4 border-t border-[#f3ece0] mt-4">
             <div className="flex justify-between items-center">
-              <span className="text-[#1f1f1f] font-black">Teórico na Gaveta</span>
-              <span className="font-black text-xl text-[#d48806]">R$ {expectedDrawer.toFixed(2).replace('.', ',')}</span>
+              <span className="text-[#1c1410] font-black">Teórico na Gaveta</span>
+              <span className="font-black text-xl text-[#b97a12]">R$ {expectedDrawer.toFixed(2).replace('.', ',')}</span>
             </div>
           </div>
         </div>
@@ -412,16 +412,16 @@ export default function FinanceiroPage() {
       {isAberturaModalOpen && (
         <div className="fixed inset-0 bg-black/60 z-[100] flex items-center justify-center p-4">
           <form onSubmit={handleAbrirCaixa} className="bg-white rounded-2xl w-[90%] sm:w-[400px] flex flex-col p-6 shadow-2xl">
-            <h2 className="text-xl font-bold text-[#1f1f1f] mb-4">Abrir Caixa</h2>
-            <p className="text-sm text-[#a0a0a0] mb-4">Informe o valor em dinheiro físico (notas e moedas) que está na gaveta para passar troco.</p>
-            <label className="block text-sm font-bold text-[#1f1f1f] mb-2">Troco Inicial (R$)</label>
+            <h2 className="text-xl font-bold text-[#1c1410] mb-4">Abrir Caixa</h2>
+            <p className="text-sm text-[#8a7c70] mb-4">Informe o valor em dinheiro físico (notas e moedas) que está na gaveta para passar troco.</p>
+            <label className="block text-sm font-bold text-[#1c1410] mb-2">Troco Inicial (R$)</label>
             <input 
               type="number" step="0.01" required value={trocoInicial} onChange={e => setTrocoInicial(e.target.value)}
-              className="w-full border border-[#e2e2e2] rounded-lg p-3 outline-none focus:border-[#d48806] mb-6"
+              className="w-full border border-[#e6dccb] rounded-lg p-3 outline-none focus:border-[#b97a12] mb-6"
             />
             <div className="flex justify-end gap-3">
-              <button type="button" onClick={() => setIsAberturaModalOpen(false)} className="px-5 py-2 text-[#a0a0a0] hover:bg-[#f0f0f0] rounded-lg font-bold">Cancelar</button>
-              <button type="submit" className="px-5 py-2 bg-[#d48806] text-white rounded-lg font-bold">Abrir Caixa</button>
+              <button type="button" onClick={() => setIsAberturaModalOpen(false)} className="px-5 py-2 text-[#8a7c70] hover:bg-[#f3ece0] rounded-lg font-bold">Cancelar</button>
+              <button type="submit" className="px-5 py-2 bg-[#b97a12] text-white rounded-lg font-bold">Abrir Caixa</button>
             </div>
           </form>
         </div>
@@ -430,27 +430,27 @@ export default function FinanceiroPage() {
       {isSaidaModalOpen && (
         <div className="fixed inset-0 bg-black/60 z-[100] flex items-center justify-center p-4">
           <form onSubmit={handleRegistrarSaida} className="bg-white rounded-2xl w-[90%] sm:w-[450px] flex flex-col p-6 shadow-2xl">
-            <h2 className="text-xl font-bold text-[#1f1f1f] mb-4">Registrar Saída (Sangria)</h2>
+            <h2 className="text-xl font-bold text-[#1c1410] mb-4">Registrar Saída (Sangria)</h2>
             
             <div className="flex flex-col gap-4 mb-6">
               <div>
-                <label className="block text-sm font-bold text-[#1f1f1f] mb-2">Descrição da Saída *</label>
+                <label className="block text-sm font-bold text-[#1c1410] mb-2">Descrição da Saída *</label>
                 <input 
                   type="text" required value={saidaDesc} onChange={e => setSaidaDesc(e.target.value)} placeholder="Ex: Compra de gelo, Pagamento pão..."
-                  className="w-full border border-[#e2e2e2] rounded-lg p-3 outline-none focus:border-[#e53935]"
+                  className="w-full border border-[#e6dccb] rounded-lg p-3 outline-none focus:border-[#e53935]"
                 />
               </div>
               <div>
-                <label className="block text-sm font-bold text-[#1f1f1f] mb-2">Valor Retirado (R$) *</label>
+                <label className="block text-sm font-bold text-[#1c1410] mb-2">Valor Retirado (R$) *</label>
                 <input 
                   type="number" step="0.01" required value={saidaValor} onChange={e => setSaidaValor(e.target.value)}
-                  className="w-full border border-[#e2e2e2] rounded-lg p-3 outline-none focus:border-[#e53935]"
+                  className="w-full border border-[#e6dccb] rounded-lg p-3 outline-none focus:border-[#e53935]"
                 />
               </div>
             </div>
 
             <div className="flex justify-end gap-3">
-              <button type="button" onClick={() => setIsSaidaModalOpen(false)} className="px-5 py-2 text-[#a0a0a0] hover:bg-[#f0f0f0] rounded-lg font-bold">Cancelar</button>
+              <button type="button" onClick={() => setIsSaidaModalOpen(false)} className="px-5 py-2 text-[#8a7c70] hover:bg-[#f3ece0] rounded-lg font-bold">Cancelar</button>
               <button type="submit" className="px-5 py-2 bg-[#e53935] text-white rounded-lg font-bold">Retirar Dinheiro</button>
             </div>
           </form>
@@ -460,17 +460,17 @@ export default function FinanceiroPage() {
       {isFechamentoModalOpen && (
         <div className="fixed inset-0 bg-black/60 z-[100] flex items-center justify-center p-4">
           <form onSubmit={handleFecharCaixa} className="bg-white rounded-2xl w-[90%] sm:w-[450px] flex flex-col p-6 shadow-2xl">
-            <h2 className="text-xl font-bold text-[#1f1f1f] mb-4">Fechamento de Caixa</h2>
-            <div className="bg-[#f9f9f9] p-4 rounded-xl border border-[#e2e2e2] mb-4 text-center">
-              <p className="text-sm text-[#a0a0a0] mb-1">Deveria ter na gaveta:</p>
-              <p className="text-2xl font-black text-[#d48806]">R$ {expectedDrawer.toFixed(2).replace('.', ',')}</p>
+            <h2 className="text-xl font-bold text-[#1c1410] mb-4">Fechamento de Caixa</h2>
+            <div className="bg-[#fbf8f2] p-4 rounded-xl border border-[#e6dccb] mb-4 text-center">
+              <p className="text-sm text-[#8a7c70] mb-1">Deveria ter na gaveta:</p>
+              <p className="text-2xl font-black text-[#b97a12]">R$ {expectedDrawer.toFixed(2).replace('.', ',')}</p>
             </div>
-            <p className="text-sm text-[#1f1f1f] mb-4">Conte as notas e moedas reais na sua gaveta agora e informe abaixo:</p>
+            <p className="text-sm text-[#1c1410] mb-4">Conte as notas e moedas reais na sua gaveta agora e informe abaixo:</p>
             
-            <label className="block text-sm font-bold text-[#1f1f1f] mb-2">Valor Real na Gaveta (R$) *</label>
+            <label className="block text-sm font-bold text-[#1c1410] mb-2">Valor Real na Gaveta (R$) *</label>
             <input 
               type="number" step="0.01" required value={valorRealGaveta} onChange={e => setValorRealGaveta(e.target.value)}
-              className="w-full border border-[#e2e2e2] rounded-lg p-3 outline-none focus:border-[#1f1f1f] mb-6 text-xl font-bold"
+              className="w-full border border-[#e6dccb] rounded-lg p-3 outline-none focus:border-[#1c1410] mb-6 text-xl font-bold"
             />
 
             {valorRealGaveta && !isNaN(parseFloat(valorRealGaveta)) && (
@@ -483,8 +483,8 @@ export default function FinanceiroPage() {
             )}
 
             <div className="flex justify-end gap-3">
-              <button type="button" onClick={() => setIsFechamentoModalOpen(false)} className="px-5 py-2 text-[#a0a0a0] hover:bg-[#f0f0f0] rounded-lg font-bold">Cancelar</button>
-              <button type="submit" className="px-5 py-2 bg-[#1f1f1f] text-white rounded-lg font-bold">Encerrar o Dia</button>
+              <button type="button" onClick={() => setIsFechamentoModalOpen(false)} className="px-5 py-2 text-[#8a7c70] hover:bg-[#f3ece0] rounded-lg font-bold">Cancelar</button>
+              <button type="submit" className="px-5 py-2 bg-[#1c1410] text-white rounded-lg font-bold">Encerrar o Dia</button>
             </div>
           </form>
         </div>

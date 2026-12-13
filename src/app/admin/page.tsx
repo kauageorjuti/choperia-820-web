@@ -133,11 +133,11 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen w-full bg-[#f9f9f9] flex flex-col font-sans">
+    <div className="min-h-screen w-full bg-[#fbf8f2] flex flex-col font-sans">
       
       {/* Header */}
-      <header className="w-full pt-16 pb-2 flex justify-center shrink-0">
-        <h1 className="text-5xl font-bold text-[#d48806]">Choperia 820</h1>
+      <header className="w-full pt-10 sm:pt-16 pb-2 flex justify-center shrink-0">
+        <h1 className="text-4xl sm:text-5xl font-medium text-[#1c1410]">Choperia 820</h1>
       </header>
 
       {/* Main Content */}
@@ -145,21 +145,21 @@ export default function LoginPage() {
         
         {!selectedStaff ? (
           <div className="flex flex-col items-center w-full max-w-6xl">
-            <h2 className="text-3xl font-semibold text-[#1f1f1f] mb-2">Selecione seu Perfil</h2>
+            <h2 className="text-3xl font-semibold text-[#1c1410] mb-2">Selecione seu Perfil</h2>
             <p className="text-[#524435] mb-12">Clique no seu nome para iniciar o login</p><Link href="/admin/login" className="mb-6 underline text-sm">Entrar com e-mail, Google ou criar conta</Link>
 
-            <div className="flex flex-wrap justify-center gap-6">
+            <div className="flex flex-wrap justify-center gap-4 sm:gap-6 w-full">
               {staff.map((member) => (
                 <button
                   key={member.id}
                   onClick={() => setSelectedStaff(member)}
-                  className="bg-[#f3f3f3] hover:bg-[#e8e8e8] transition-colors rounded-xl p-8 flex flex-col items-center justify-center w-64 h-64 border border-[#e2e2e2] shadow-sm hover:shadow-md"
+                  className="bg-white hover:-translate-y-0.5 transition duration-200 rounded-3xl p-5 sm:p-8 flex flex-col items-center justify-center w-[calc(50%-0.5rem)] aspect-square sm:w-64 sm:h-64 border border-[#e6dccb] shadow-sm hover:shadow-md"
                 >
-                  <div className="w-24 h-24 rounded-full bg-[#e2e2e2] flex items-center justify-center mb-6 overflow-hidden shadow-inner">
+                  <div className="w-16 h-16 sm:w-24 sm:h-24 rounded-full bg-[#e6dccb] flex items-center justify-center mb-3 sm:mb-6 overflow-hidden shadow-inner">
                     {renderIcon(member.avatarIcon)}
                   </div>
-                  <h3 className="text-xl font-bold text-[#1f1f1f]">{member.name}</h3>
-                  <p className="text-sm font-semibold text-[#d48806] uppercase tracking-wider mt-1">
+                  <h3 className="text-xl font-bold text-[#1c1410]">{member.name}</h3>
+                  <p className="text-sm font-semibold text-[#b97a12] uppercase tracking-wider mt-1">
                     {member.role}
                   </p>
                 </button>
@@ -169,19 +169,19 @@ export default function LoginPage() {
           </div>
         ) : (
           /* PIN PAD MODE */
-          <div className="flex flex-col items-center bg-white p-6 sm:p-8 rounded-2xl shadow-[0_4px_24px_rgba(31,31,31,0.08)] border border-[#e2e2e2] max-w-sm w-full min-w-[340px]">
+          <div className="flex flex-col items-center bg-white p-6 sm:p-8 rounded-2xl shadow-[0_4px_24px_rgba(31,31,31,0.08)] border border-[#e6dccb] max-w-sm w-full">
             <button 
               onClick={() => { setSelectedStaff(null); setPinInput(""); setError(""); }}
-              className="self-start text-sm text-[#524435] hover:text-[#d48806] font-medium mb-4 flex items-center gap-2 transition-colors"
+              className="self-start text-sm text-[#524435] hover:text-[#b97a12] font-medium mb-4 flex items-center gap-2 transition-colors"
             >
               ← Voltar
             </button>
             
-            <div className="w-16 h-16 rounded-full bg-[#e8e8e8] flex items-center justify-center mb-2">
+            <div className="w-16 h-16 rounded-full bg-[#efe6d6] flex items-center justify-center mb-2">
                {renderIcon(selectedStaff.avatarIcon)}
             </div>
             
-            <h2 className="text-xl font-bold text-[#1f1f1f] mb-1">
+            <h2 className="text-xl font-bold text-[#1c1410] mb-1">
               {selectedStaff.name}
             </h2>
             <p className="text-[#524435] mb-4 text-xs uppercase tracking-wider font-semibold">
@@ -193,7 +193,7 @@ export default function LoginPage() {
                 <div 
                   key={i} 
                   className={`w-4 h-4 rounded-full transition-all duration-200 ${
-                    i < pinInput.length ? "bg-[#d48806] scale-110 shadow-sm" : "bg-[#e8e8e8]"
+                    i < pinInput.length ? "bg-[#b97a12] scale-110 shadow-sm" : "bg-[#efe6d6]"
                   }`}
                 />
               ))}
@@ -210,7 +210,7 @@ export default function LoginPage() {
                 <button
                   key={num}
                   onClick={() => handlePinClick(num.toString())}
-                  className="w-full h-14 rounded-xl text-xl font-semibold text-[#1f1f1f] bg-[#f9f9f9] hover:bg-[#e8e8e8] active:bg-[#d48806] active:text-white transition-all shadow-sm border border-[#e2e2e2]"
+                  className="w-full h-14 rounded-xl text-xl font-semibold text-[#1c1410] bg-[#fbf8f2] hover:bg-[#efe6d6] active:bg-[#b97a12] active:text-white transition-all shadow-sm border border-[#e6dccb]"
                 >
                   {num}
                 </button>
@@ -218,14 +218,14 @@ export default function LoginPage() {
               <div className="col-start-2">
                 <button
                   onClick={() => handlePinClick("0")}
-                  className="w-full h-14 rounded-xl text-xl font-semibold text-[#1f1f1f] bg-[#f9f9f9] hover:bg-[#e8e8e8] active:bg-[#d48806] active:text-white transition-all shadow-sm border border-[#e2e2e2]"
+                  className="w-full h-14 rounded-xl text-xl font-semibold text-[#1c1410] bg-[#fbf8f2] hover:bg-[#efe6d6] active:bg-[#b97a12] active:text-white transition-all shadow-sm border border-[#e6dccb]"
                 >
                   0
                 </button>
               </div>
               <button
                 onClick={handleBackspace}
-                className="w-full h-14 rounded-xl flex items-center justify-center text-[#524435] hover:text-[#ba1a1a] bg-[#f9f9f9] hover:bg-[#ffdad6] active:scale-95 transition-all shadow-sm border border-[#e2e2e2]"
+                className="w-full h-14 rounded-xl flex items-center justify-center text-[#524435] hover:text-[#ba1a1a] bg-[#fbf8f2] hover:bg-[#ffdad6] active:scale-95 transition-all shadow-sm border border-[#e6dccb]"
               >
                 ⌫
               </button>
